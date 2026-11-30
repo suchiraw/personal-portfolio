@@ -53,6 +53,10 @@ if __name__ == "__main__":
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *args):
             pass
+
+        def end_headers(self):   # never let the browser show stale CSS/images
+            self.send_header("Cache-Control", "no-store")
+            super().end_headers()
     handler = functools.partial(Quiet, directory=str(build.OUT))
     print(f"Preview at http://localhost:{PORT}  (Ctrl+C to stop)")
     http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler).serve_forever()
