@@ -6,7 +6,7 @@ summary: >-
   solve was getting a great harness around it.
 draft: false
 ---
-I built most of [my homelab](/projects/homelab/) with an AI coding agent. It writes config files, scripts and docs far faster than I could. But any autonomous agent with that much reach into the machine that holds my personal files, runs the services I use daily & sits within my network should not be allowed to loose, so the core of the design & build anchored to setting up the right harness around the agent -- helpful enough to save me from hours of reading through troubleshooting/config docs, but on short enough of a leash that I approve every change made.
+I built most of [my homelab](/projects/homelab/) with an AI coding agent. It writes config files, scripts and docs far faster than I could. But any autonomous agent with that much reach into the machine that holds my personal files, runs the services I use daily & sits within my network should not be allowed to do its own thing. I spent a lot more time making sure the core of the design & build anchored to setting up the right harness around the agent -- helpful enough to save me from hours of reading through troubleshooting/config docs, but on short enough of a leash that I approve every change made.
 
 <figure class="illustration" markdown="1">
 <div class="frame"><img src="img/llm-harness-agent.png" alt="Sketch: a many-eyed green creature labeled LLM, wearing a smiley-face mask, strapped into a harness. Its tail narrows into a small creature labeled agent, which sprays a rainbow stream of code labeled your code."></div>
