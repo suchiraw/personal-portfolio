@@ -2,3 +2,5 @@ _site/
 __pycache__/
 .venv/
 .DS_Store
+.obsidian/workspace*.json
+.trash/

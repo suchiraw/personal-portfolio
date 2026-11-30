@@ -39,6 +39,8 @@ def render_md(body):
 
 def enhance(html):
     """Small conventions on top of plain Markdown (see README)."""
+    # Images linked the Obsidian way (../../static/img/x.png) -> img/x.png
+    html = re.sub(r'src="(?:\.\./)*static/img/', 'src="img/', html)
     # <div class="cards"> ... ### Title / text ... </div>  ->  one card per ### heading
     def cards(m):
         parts = re.split(r"(?=<h3)", m.group(2))
@@ -107,6 +109,7 @@ def load_posts():
         if meta.get("draft"):
             continue
         html, _ = render_md(body)
+        html = re.sub(r'src="(?:\.\./)*static/img/', 'src="img/', html)
         meta.update(slug=path.stem, html=html)
         posts.append(meta)
     posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
