@@ -1,35 +1,31 @@
-# Site-wide settings and home page text.
 name: Suchira Weerasooriya
 handle: suchira
-kicker: Data engineer · Builder
-intro: I build data pipelines at work and small, useful tools at home. Here's what I've made, how I built it, and what I learned along the way.
-email: ""          # e.g. hello@example.com — leave empty to hide
+kicker: DIYer | Tinkerer | Builder
+intro: >-
+  Welcome to my personal page, this is my quasi-professional little corner of
+  the world where I get to talk to share with you the stuff I've built, how I
+  thought through the build & what I learned along the way.
+email: suchiraw@gmail.com
 year: 2026
-
-# The first link becomes the green button. Links with an empty url are hidden.
 links:
   - label: GitHub
     url: https://github.com/suchiraw
   - label: LinkedIn
     url: https://www.linkedin.com/in/suchira-weerasooriya/
-  - label: Résumé
-    url: ""        # e.g. img/resume.pdf after uploading it to static/img/
-
 skills:
-  - title: Data engineering
+  - title: Building with AI
     items:
-      - "[Your stack — languages, orchestration, warehouses, cloud]"
-  - title: Mobile & apps
+      - Claude | Claude Code
+      - Hermes | Qwen3 | Gemma4
+      - Github
+  - title: Personal App Stack
     items:
-      - React Native · Expo
-      - Material 3 theming
-      - Local notifications
-  - title: Home lab
+      - "React Native "
+      - Exp
+      - Local-First Design
+  - title: Personal Cloud Stack
     items:
-      - Proxmox · LXC · Docker
-      - ZFS · Tailscale
-      - GitOps · Ollama
-
-# Path the site lives under. "/personal-portfolio" for suchiraw.github.io/personal-portfolio.
-# Set to "" once a custom domain is connected.
+      - Proxmox | LXC | Docker
+      - ZFS | Tailscale
+      - GitOps | Ollama
 base_url: /personal-portfolio
