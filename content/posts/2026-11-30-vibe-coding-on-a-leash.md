@@ -10,7 +10,7 @@ I built most of [my homelab](/projects/homelab/) with an AI coding agent. It wri
 
 <figure class="illustration" markdown="1">
 <div class="frame"><img src="img/llm-harness-agent.png" alt="Sketch: a many-eyed green creature labeled LLM, wearing a smiley-face mask, strapped into a harness. Its tail narrows into a small creature labeled agent, which sprays a rainbow stream of code labeled your code."></div>
-<figcaption>The model is the creature, the harness is what keeps it pointed somewhere useful, and the agent is the part that actually ships code. Artist credit: unknown Reddit user, "AI Shoggoth" motif.</figcaption>
+<figcaption>The model is the creature, the harness is what keeps it pointed somewhere useful, and the agent is the part that actually ships code. </figcaption>
 </figure>
 
 <div class="cards" markdown="1">
