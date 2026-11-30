@@ -1,0 +1,144 @@
+"""Build the site: Markdown + YAML in content/ and site.yml  ->  static HTML in _site/.
+
+    python build.py                 # base path from site.yml (for GitHub Pages)
+    BASE_URL= python build.py       # base path "" (for previewing locally)
+    python -m http.server -d _site  # then open http://localhost:8000
+"""
+import os
+import re
+import shutil
+from pathlib import Path
+
+import markdown
+import yaml
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "_site"
+STATUS_CLASSES = {"done": "done", "live": "done", "nearly done": "active",
+                  "in progress": "active", "next": "next", "planned": "planned"}
+
+
+def read_md(path):
+    """Split a Markdown file into (front matter dict, body text)."""
+    text = path.read_text(encoding="utf-8")
+    meta, body = {}, text
+    if text.startswith("---"):
+        _, fm, body = text.split("---", 2)
+        meta = yaml.safe_load(fm) or {}
+    return meta, body.strip()
+
+
+def render_md(body):
+    md = markdown.Markdown(extensions=["toc", "md_in_html", "tables", "attr_list", "fenced_code"],
+                           extension_configs={"toc": {"permalink": False}})
+    html = md.convert(body)
+    toc = [(t["id"], t["name"]) for t in md.toc_tokens]  # top-level (##) headings
+    return html, toc
+
+
+def enhance(html):
+    """Small conventions on top of plain Markdown (see README)."""
+    # <div class="cards"> ... ### Title / text ... </div>  ->  one card per ### heading
+    def cards(m):
+        parts = re.split(r"(?=<h3)", m.group(2))
+        inner = "".join(f'<div class="card">{p.strip()}</div>' for p in parts if p.strip())
+        return f'<div class="cards">{inner}</div>'
+    html = re.sub(r'<div class="cards">(\s*)(.*?)</div>', cards, html, flags=re.S)
+
+    # Known status words in table cells become pills
+    def pill(m):
+        word = m.group(1).strip()
+        cls = STATUS_CLASSES.get(word.lower())
+        return f'<td><span class="pill pill--{cls}">{word}</span></td>' if cls else m.group(0)
+    html = re.sub(r"<td>([^<]{2,20})</td>", pill, html)
+
+    # Wrap each ## heading and what follows it in a <section>
+    chunks = re.split(r"(?=<h2)", html)
+    out = []
+    for c in chunks:
+        if c.startswith("<h2"):
+            sid = re.search(r'id="([^"]+)"', c)
+            out.append(f'<section class="prose-section" id="{sid.group(1) if sid else ""}">{c}</section>')
+        elif c.strip():
+            out.append(f'<div class="prose-intro">{c}</div>')
+    return "\n".join(out)
+
+
+def skills_section(skills):
+    chips = "".join(f'<li>{s}</li>' for s in skills)
+    return (f'<section class="prose-section" id="skills-used"><h2>Skills used</h2>'
+            f'<ul class="chips">{chips}</ul></section>')
+
+
+def load_projects():
+    projects = []
+    for path in sorted((ROOT / "content/projects").glob("*.md")):
+        meta, body = read_md(path)
+        if meta.get("draft"):
+            continue
+        slug = path.stem
+        html, toc = render_md(body)
+        html = enhance(html)
+        if meta.get("skills"):
+            sec = skills_section(meta["skills"])
+            marker = '<section class="prose-section" id="lessons-learned">'
+            html = html.replace(marker, sec + marker) if marker in html else html + sec
+            ids = [t[0] for t in toc]
+            pos = ids.index("lessons-learned") if "lessons-learned" in ids else len(toc)
+            toc.insert(pos, ("skills-used", "Skills used"))
+        hero = ROOT / "content/projects" / f"{slug}.hero.html"
+        meta.update(slug=slug, html=html, toc=toc,
+                    hero_html=hero.read_text(encoding="utf-8") if hero.exists() else "",
+                    status_class=STATUS_CLASSES.get(str(meta.get("status", "")).lower(), "planned"))
+        projects.append(meta)
+    projects.sort(key=lambda p: p.get("order", 99))
+    for i, p in enumerate(projects):
+        p["number"] = f"{i + 1:02d}"
+        p["prev"] = projects[i - 1] if i > 0 else None
+        p["next"] = projects[i + 1] if i + 1 < len(projects) else None
+    return projects
+
+
+def load_posts():
+    posts = []
+    for path in sorted((ROOT / "content/posts").glob("*.md")):
+        meta, body = read_md(path)
+        if meta.get("draft"):
+            continue
+        html, _ = render_md(body)
+        meta.update(slug=path.stem, html=html)
+        posts.append(meta)
+    posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
+    return posts
+
+
+def main():
+    site = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
+    base = os.environ.get("BASE_URL", site.get("base_url", "")).rstrip("/")
+    projects, posts = load_projects(), load_posts()
+
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"),
+                      autoescape=select_autoescape(["html"]))
+    ctx = dict(site=site, base=base, projects=projects, posts=posts)
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT)
+
+    def write(rel, template, **extra):
+        dest = OUT / rel / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template(template).render(**ctx, **extra), encoding="utf-8")
+
+    write("", "home.html")
+    for p in projects:
+        write(f"projects/{p['slug']}", "project.html", project=p)
+    for p in posts:
+        write(f"writing/{p['slug']}", "post.html", post=p)
+    (OUT / ".nojekyll").touch()
+    print(f"Built {len(projects)} projects, {len(posts)} posts -> {OUT} (base '{base}')")
+
+
+if __name__ == "__main__":
+    main()

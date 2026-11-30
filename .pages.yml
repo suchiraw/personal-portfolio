@@ -1,0 +1,107 @@
+# Pages CMS (https://pagescms.org): form editor for this repo.
+# Sign in at app.pagescms.org with GitHub and open this repository.
+media:
+  input: static/img
+  output: img
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, status, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: order, label: Order on home page, type: number, description: "1 shows first" }
+      - { name: featured, label: Featured (big card on home page), type: boolean }
+      - { name: draft, label: Draft (hide from site), type: boolean }
+      - { name: kicker, label: Category, type: string, description: "e.g. Android app, Infrastructure" }
+      - name: status
+        label: Status
+        type: select
+        options: { values: [Live, In progress, Done, Planned] }
+      - { name: status_note, label: Status badge text, type: string, description: "Optional, e.g. In progress · 2 of 7 milestones" }
+      - { name: notes, label: Extra badges, type: string, list: true }
+      - { name: summary, label: Card summary (home page), type: text }
+      - { name: intro, label: Intro (top of project page), type: text }
+      - { name: tags, label: Card tags, type: string, list: true }
+      - name: links
+        label: Buttons
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string }
+      - name: facts
+        label: Key facts
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: value, type: string }
+      - name: gallery
+        label: Screenshots
+        type: object
+        list: true
+        fields:
+          - { name: caption, type: string }
+          - { name: image, type: image }
+      - { name: skills, label: Skills used, type: string, list: true }
+      - name: leaf
+        label: Leaf illustration
+        type: select
+        options: { values: [a, b, c, d] }
+      - { name: leaf_flip, label: Flip leaf, type: boolean }
+      - name: body
+        label: Page content (Markdown)
+        type: code
+        options: { format: markdown }
+
+  - name: posts
+    label: Writing
+    type: collection
+    path: content/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date }
+      - { name: summary, type: text }
+      - { name: draft, label: Draft (hide from site), type: boolean }
+      - name: body
+        label: Post (Markdown)
+        type: code
+        options: { format: markdown }
+
+  - name: site
+    label: Home page & settings
+    type: file
+    path: site.yml
+    format: yaml
+    fields:
+      - { name: name, type: string }
+      - { name: handle, label: Logo text, type: string }
+      - { name: kicker, label: Tagline above name, type: string }
+      - { name: intro, type: text }
+      - { name: email, type: string }
+      - { name: year, type: number }
+      - name: links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, type: string }
+      - name: skills
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: items, type: string, list: true }
+      - { name: base_url, label: Base path, type: string, description: '"/personal-portfolio" on GitHub Pages; "" with a custom domain' }

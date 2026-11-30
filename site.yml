@@ -1,0 +1,35 @@
+# Site-wide settings and home page text.
+name: Suchira Weerasooriya
+handle: suchira
+kicker: Data engineer · Builder
+intro: I build data pipelines at work and small, useful tools at home. Here's what I've made, how I built it, and what I learned along the way.
+email: ""          # e.g. hello@example.com — leave empty to hide
+year: 2026
+
+# The first link becomes the green button. Links with an empty url are hidden.
+links:
+  - label: GitHub
+    url: https://github.com/suchiraw
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/suchira-weerasooriya/
+  - label: Résumé
+    url: ""        # e.g. img/resume.pdf after uploading it to static/img/
+
+skills:
+  - title: Data engineering
+    items:
+      - "[Your stack — languages, orchestration, warehouses, cloud]"
+  - title: Mobile & apps
+    items:
+      - React Native · Expo
+      - Material 3 theming
+      - Local notifications
+  - title: Home lab
+    items:
+      - Proxmox · LXC · Docker
+      - ZFS · Tailscale
+      - GitOps · Ollama
+
+# Path the site lives under. "/personal-portfolio" for suchiraw.github.io/personal-portfolio.
+# Set to "" once a custom domain is connected.
+base_url: /personal-portfolio

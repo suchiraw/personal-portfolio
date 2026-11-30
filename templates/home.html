@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block decor %}
+  <img class="leaf leaf--home-top" src="{{ base }}/img/leaf-a.svg" alt="" aria-hidden="true">
+  <img class="leaf leaf--home-low" src="{{ base }}/img/leaf-b.svg" alt="" aria-hidden="true">
+{% endblock %}
+{% block navlinks %}
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        {% if posts %}<a href="#writing">Writing</a>{% endif %}
+        <a href="#contact">Contact</a>
+      </div>
+{% endblock %}
+{% block content %}
+    <section class="hero">
+      <p class="kicker">{{ site.kicker }}</p>
+      <h1 class="gradient-text">{{ site.name }}</h1>
+      <p class="lede">{{ site.intro }}</p>
+      <div class="actions">
+        {% for link in site.links %}
+          {% if link.url %}
+          <a class="btn{% if loop.first %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <div class="block-head">
+        <h2>Projects</h2>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="project-grid">
+        {% set rest = [] %}
+        {% for p in projects %}
+          {% if p.featured %}
+          <a class="project-card project-card--featured" href="{{ base }}/projects/{{ p.slug }}/">
+            <div class="card-panel">
+              {% for shot in (p.gallery or [])[:2] %}
+                {% if shot.image %}<img class="mini-phone" src="{{ base }}/{{ shot.image }}" alt="">
+                {% else %}<div class="mini-phone">{{ shot.caption }}</div>{% endif %}
+              {% endfor %}
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>{{ p.title }}</h3>
+                <span class="pill pill--{{ p.status_class }}">{{ p.status }}</span>
+              </div>
+              <p>{{ p.summary }}</p>
+              <ul class="tags">{% for t in p.tags or [] %}<li>{{ t }}</li>{% endfor %}</ul>
+            </div>
+          </a>
+          {% else %}{% set _ = rest.append(p) %}{% endif %}
+        {% endfor %}
+        {% for p in rest %}
+          <a class="project-card" href="{{ base }}/projects/{{ p.slug }}/">
+            <div class="card-top">
+              <span class="label">{{ p.number }} · {{ p.kicker }}</span>
+              <span class="pill pill--{{ p.status_class }}">{{ p.status }}</span>
+            </div>
+            <div>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.summary }}</p>
+              <ul class="tags">{% for t in p.tags or [] %}<li>{{ t }}</li>{% endfor %}</ul>
+            </div>
+          </a>
+        {% endfor %}
+        {% if rest|length is odd %}
+          <div class="project-card project-card--soon">
+            <span class="label">Coming soon</span>
+            <div><h3>Next project</h3><p>Currently in the works.</p></div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <section id="skills" class="block block--ruled">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        {% for group in site.skills %}
+        <div>
+          <p class="label label--accent">{{ group.title }}</p>
+          <ul class="skill-list">{% for s in group['items'] %}<li>{{ s }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if posts %}
+    <section id="writing" class="block block--ruled">
+      <h2>Writing</h2>
+      {% for post in posts %}
+      <a class="post-row" href="{{ base }}/writing/{{ post.slug }}/">
+        <span>{{ post.title }}</span><span class="label">{{ post.date }}</span>
+      </a>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <footer id="contact" class="footer">
+      <div>
+        <h2>Say hello</h2>
+        {% if site.email %}<a class="accent-link" href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+      </div>
+      <p class="label">© {{ site.year }} {{ site.name }}</p>
+    </footer>
+{% endblock %}

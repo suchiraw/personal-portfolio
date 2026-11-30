@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ post.summary or post.title }}{% endblock %}
+{% block navlinks %}<a class="nav-back" href="{{ base }}/#writing">← All writing</a>{% endblock %}
+{% block content %}
+    <header class="project-hero">
+      <p class="kicker">{{ post.date }}</p>
+      <h1 class="gradient-text post-title">{{ post.title }}</h1>
+    </header>
+    <article class="prose prose--post">
+      {{ post.html | replace('src="img/', 'src="' ~ base ~ '/img/') | safe }}
+    </article>
+    <footer class="pager"><a href="{{ base }}/#writing">← All writing</a></footer>
+{% endblock %}

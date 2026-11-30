@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block decor %}
+  <img class="leaf leaf--project{% if project.leaf_flip %} leaf--flip{% endif %}" src="{{ base }}/img/leaf-{{ project.leaf or 'c' }}.svg" alt="" aria-hidden="true">
+{% endblock %}
+{% block navlinks %}<a class="nav-back" href="{{ base }}/#projects">← All projects</a>{% endblock %}
+{% block content %}
+    <header class="project-hero">
+      <p class="kicker">Project {{ project.number }} · {{ project.kicker }}</p>
+      <h1 class="gradient-text">{{ project.title }}</h1>
+      <p class="lede">{{ project.intro or project.summary }}</p>
+      <div class="actions">
+        {% for link in project.links or [] %}
+          <a class="btn{% if loop.first %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
+        {% endfor %}
+        {% if project.status_note %}
+          <span class="badge"><i class="dot"></i>{{ project.status_note }}</span>
+        {% endif %}
+        {% for note in project.notes or [] %}<span class="badge badge--muted">{{ note }}</span>{% endfor %}
+      </div>
+    </header>
+
+    {% if project.facts %}
+    <div class="facts">
+      {% for f in project.facts %}
+      <div><p class="label">{{ f.label }}</p><p>{{ f.value }}</p></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if project.gallery %}
+    <div class="gallery">
+      {% for shot in project.gallery %}
+        {% if shot.image %}<figure class="phone"><img src="{{ base }}/{{ shot.image }}" alt="{{ shot.caption }}"></figure>
+        {% else %}<div class="phone phone--empty">{{ shot.caption }}</div>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {{ project.hero_html | safe }}
+
+    <div class="project-body">
+      <aside class="toc">
+        <p class="label">On this page</p>
+        {% for id, name in project.toc %}
+        <a href="#{{ id }}">{{ "%02d"|format(loop.index) }} {{ name }}</a>
+        {% endfor %}
+      </aside>
+      <article class="prose">
+        {{ project.html | replace('src="img/', 'src="' ~ base ~ '/img/') | safe }}
+      </article>
+    </div>
+
+    <footer class="pager">
+      {% if project.prev %}<a href="{{ base }}/projects/{{ project.prev.slug }}/">← Previous: {{ project.prev.title }}</a>{% else %}<a href="{{ base }}/#projects">← All projects</a>{% endif %}
+      {% if project.next %}<a href="{{ base }}/projects/{{ project.next.slug }}/">Next: {{ project.next.title }} →</a>{% else %}<a href="{{ base }}/#projects">All projects</a>{% endif %}
+    </footer>
+{% endblock %}
