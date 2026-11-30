@@ -4,7 +4,7 @@ order: 1
 featured: true
 kicker: Android app
 status: Live
-summary: A habit tracker and checklist app for Android, with actionable reminders, custom trackers and a 15-week insights heatmap.
+summary: My one-stop shop for habit tracking, checklists & a personal leaderboard that gamifies healthy self-improvement in a fun way.
 intro: My one-stop shop for habit tracking, checklists & a personal leaderboard that gamifies healthy self-improvement in a fun way.
 tags:
   - React Native
@@ -45,7 +45,9 @@ skills:
 
 ## The problem
 
-Life has become so **busy** for me in the past little while: more scope at work, a bigger house & a beautiful family -- all positive, healthy signs of "growing up". That being said, managing every new angle beings its own fun challenges. I have slowly finding myself falling into bad habits while adopting new, good habits is becoming harder and harder to juggle amidst a growing list of mental to-dos.
+Life has become so **busy** for me in the past little while: more scope at work, a bigger house & a beautiful family -- all positive, healthy signs of "growing up". 
+
+That being said, managing every new angle beings its own fun challenges. I have slowly found myself falling into older, bad habits while consistency in adopting new, good habits is becoming harder and harder to juggle amidst a growing list of mental to-dos.
 ## Framing the solution
 
 With a couple of days off around the holidays with not much going on, I sat down and thought about a systemized solution to the issue: *How might I use my existing routines & habits as a way to build a feedback-enforced system to help me adopt new habits (and shame me when i don't)?*
