@@ -3,7 +3,7 @@
 Source for **suchiraw.github.io/personal-portfolio**: projects, skills and writing.
 
 All the words live in plain files. The design lives in `templates/` and `static/css/`, so editing
-text never touches the layout. Deploying is manual for now (see "Going live").
+text never touches the layout. Every push to `main` (including Pages CMS saves) deploys the site in about a minute.
 
 ```
 site.yml                    home page text, links, skills, base path
@@ -20,7 +20,7 @@ build.py                    ~150-line Python build: Markdown + YAML → HTML in 
 
 **In the browser or on your phone:** sign in at [app.pagescms.org](https://app.pagescms.org) with
 GitHub and open this repo. "Projects", "Writing" and "Home page & settings" appear as forms
-(configured in `.pages.yml`). Saving commits to `main`.
+(configured in `.pages.yml`). Saving commits to `main`, and the site redeploys in about a minute.
 
 **On GitHub:** open any file and click the pencil icon.
 
@@ -73,11 +73,9 @@ pip install -r requirements.txt
 python serve.py        # open http://localhost:8000 — rebuilds on every save, refresh to see it
 ```
 
-## Going live
+## Deploying
 
-1. Repo Settings → Pages → Source: **GitHub Actions**
-2. Actions tab → "Deploy to GitHub Pages" → **Run workflow**
-3. To deploy on every push from then on, uncomment the `push:` trigger in `.github/workflows/deploy.yml`
+Automatic on every push to `main`. To redeploy without a change: Actions tab → "Deploy to GitHub Pages" → Run workflow.
 
 ## Custom domain later
 
