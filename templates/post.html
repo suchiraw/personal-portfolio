@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
-{% block description %}{{ post.summary or post.title }}{% endblock %}
+{% block description %}{{ (post.summary or post.title) | md | striptags }}{% endblock %}
 {% block decor %}
   <img class="leaf leaf--post" src="{{ base }}/img/leaf-a.svg" alt="" aria-hidden="true">
 {% endblock %}
@@ -8,7 +8,7 @@
     <header class="post-hero">
       <p class="kicker">Writing · {{ post.date_label }} · {{ post.minutes }} min read</p>
       <h1 class="gradient-text">{{ post.title }}</h1>
-      {% if post.summary %}<p class="lede">{{ post.summary }}</p>{% endif %}
+      {% if post.summary %}<div class="lede">{{ post.summary | md }}</div>{% endif %}
       {% if post.project_ref %}
       <a class="badge badge--muted post-project" href="{{ base }}/projects/{{ post.project_ref.slug }}/">From the {{ post.project_ref.title }} project →</a>
       {% endif %}

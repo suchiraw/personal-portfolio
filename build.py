@@ -12,6 +12,7 @@ from pathlib import Path
 import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
@@ -168,6 +169,7 @@ def main():
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]))
+    env.filters["md"] = lambda text: Markup(markdown.markdown(str(text or "")))
     ctx = dict(site=site, base=base, projects=projects, posts=posts)
 
     if OUT.exists():

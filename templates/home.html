@@ -16,7 +16,7 @@
     <section class="hero">
       <p class="kicker">{{ site.kicker }}</p>
       <h1 class="gradient-text">{{ site.name }}</h1>
-      <p class="lede">{{ site.intro }}</p>
+      <div class="lede">{{ site.intro | md }}</div>
       <div class="actions">
         {% for link in site.links %}
           {% if link.url %}

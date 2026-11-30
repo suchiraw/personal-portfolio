@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ site.name }}{% endblock %}</title>
-<meta name="description" content="{% block description %}{{ site.intro }}{% endblock %}">
+<meta name="description" content="{% block description %}{{ site.intro | md | striptags }}{% endblock %}">
 <link rel="icon" href="{{ base }}/img/leaf-a.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

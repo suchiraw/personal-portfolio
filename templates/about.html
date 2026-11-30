@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}About · {{ site.name }}{% endblock %}
-{% block description %}{{ about.headline }}{% endblock %}
+{% block description %}{{ about.headline | md | striptags }}{% endblock %}
 {% block decor %}
   <img class="leaf leaf--about" src="{{ base }}/img/leaf-b.svg" alt="" aria-hidden="true">
 {% endblock %}
@@ -16,7 +16,7 @@
       <div class="about-text">
         <p class="kicker">About</p>
         <h1 class="gradient-text">{{ site.name }}</h1>
-        {% if about.headline %}<p class="lede">{{ about.headline }}</p>{% endif %}
+        {% if about.headline %}<div class="lede">{{ about.headline | md }}</div>{% endif %}
         <div class="prose prose--about">{{ about.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}</div>
         {% if about.facts %}
         <dl class="about-facts">
