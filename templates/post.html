@@ -1,13 +1,23 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
 {% block description %}{{ post.summary or post.title }}{% endblock %}
+{% block decor %}
+  <img class="leaf leaf--post" src="{{ base }}/img/leaf-a.svg" alt="" aria-hidden="true">
+{% endblock %}
 {% block content %}
-    <header class="project-hero">
-      <p class="kicker">{{ post.date }}</p>
-      <h1 class="gradient-text post-title">{{ post.title }}</h1>
+    <header class="post-hero">
+      <p class="kicker">Writing · {{ post.date_label }} · {{ post.minutes }} min read</p>
+      <h1 class="gradient-text">{{ post.title }}</h1>
+      {% if post.summary %}<p class="lede">{{ post.summary }}</p>{% endif %}
+      {% if post.project_ref %}
+      <a class="badge badge--muted post-project" href="{{ base }}/projects/{{ post.project_ref.slug }}/">From the {{ post.project_ref.title }} project →</a>
+      {% endif %}
     </header>
     <article class="prose prose--post">
-      {{ post.html | replace('src="img/', 'src="' ~ base ~ '/img/') | safe }}
+      {{ post.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}
     </article>
-    <footer class="pager"><a href="{{ base }}/#writing">← All writing</a></footer>
+    <footer class="pager">
+      <a href="{{ base }}/#writing">← All writing</a>
+      {% if post.project_ref %}<a href="{{ base }}/projects/{{ post.project_ref.slug }}/">{{ post.project_ref.title }} project →</a>{% endif %}
+    </footer>
 {% endblock %}

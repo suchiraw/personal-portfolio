@@ -47,7 +47,7 @@
         {% endfor %}
       </aside>
       <article class="prose">
-        {{ project.html | replace('src="img/', 'src="' ~ base ~ '/img/') | safe }}
+        {{ project.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}
       </article>
     </div>
 

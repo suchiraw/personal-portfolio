@@ -65,7 +65,7 @@ def render_md(body):
     return html, toc
 
 
-def enhance(html):
+def enhance(html, sections=True):
     """Small conventions on top of plain Markdown (see README)."""
     # Images linked the Obsidian way (../../static/img/x.png) -> img/x.png
     html = re.sub(r'src="(?:\.\./)*static/img/', 'src="img/', html)
@@ -82,6 +82,9 @@ def enhance(html):
         cls = STATUS_CLASSES.get(word.lower())
         return f'<td><span class="pill pill--{cls}">{word}</span></td>' if cls else m.group(0)
     html = re.sub(r"<td>([^<]{2,20})</td>", pill, html)
+
+    if not sections:
+        return html
 
     # Wrap each ## heading and what follows it in a <section>
     chunks = re.split(r"(?=<h2)", html)
@@ -137,8 +140,12 @@ def load_posts():
         if meta.get("draft"):
             continue
         html, _ = render_md(body)
-        html = re.sub(r'src="(?:\.\./)*static/img/', 'src="img/', html)
-        meta.update(slug=path.stem, html=html)
+        html = enhance(html, sections=False)
+        words = len(re.sub(r"<[^>]+>", " ", html).split())
+        date = meta.get("date")
+        meta.update(slug=re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem), html=html,
+                    minutes=max(1, round(words / 230)),
+                    date_label=f"{date:%B} {date.day}, {date.year}" if hasattr(date, "strftime") else (date or ""))
         posts.append(meta)
     posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
     return posts
@@ -148,6 +155,11 @@ def main():
     site = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
     base = os.environ.get("BASE_URL", site.get("base_url", "")).rstrip("/")
     projects, posts = load_projects(), load_posts()
+    by_slug = {p["slug"]: p for p in projects}
+    for post in posts:
+        post["project_ref"] = by_slug.get(post.get("project"))
+    for p in projects:
+        p["posts"] = [post for post in posts if post.get("project") == p["slug"]]
     about = None
     about_path = ROOT / "content/about.md"
     if about_path.exists():

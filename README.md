@@ -58,6 +58,13 @@ Writing conventions:
   `Planned` becomes a status pill.
 - **Images:** put them in `static/img/` and reference them as `img/name.png`.
 - `draft: true` hides a project or post.
+- **Links to your own pages** start with `/`, e.g. `[my homelab](/projects/homelab/)` — the base path is added for you.
+
+### Writing a post
+
+Create `content/posts/YYYY-MM-DD-title.md` with `title`, `date` and `summary` at the top. The date
+prefix is dropped from the URL (`/writing/title/`). Add `project: homelab` to link the post and project
+to each other. Reading time is calculated automatically.
 
 ## Preview locally
 

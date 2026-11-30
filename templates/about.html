@@ -17,7 +17,7 @@
         <p class="kicker">About</p>
         <h1 class="gradient-text">{{ site.name }}</h1>
         {% if about.headline %}<p class="lede">{{ about.headline }}</p>{% endif %}
-        <div class="prose prose--about">{{ about.html | replace('src="img/', 'src="' ~ base ~ '/img/') | safe }}</div>
+        <div class="prose prose--about">{{ about.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}</div>
         {% if about.facts %}
         <dl class="about-facts">
           {% for f in about.facts %}<div><dt class="label">{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}

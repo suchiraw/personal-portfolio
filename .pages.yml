@@ -121,6 +121,7 @@ content:
         fields:
           - { name: label, type: string }
           - { name: url, type: string }
+      - { name: skills_title, label: Skills section title, type: string }
       - name: skills
         type: object
         list: true
