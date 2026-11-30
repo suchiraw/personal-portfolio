@@ -6,7 +6,7 @@
 {% endblock %}
 {% block content %}
     <header class="post-hero">
-      <p class="kicker">Writing · {{ post.date_label }} · {{ post.minutes }} min read</p>
+      <p class="kicker">Writing · {{ post.date_label }}</p>
       <h1 class="gradient-text">{{ post.title }}</h1>
       {% if post.summary %}<div class="lede">{{ post.summary | md }}</div>{% endif %}
       {% if post.project_ref %}

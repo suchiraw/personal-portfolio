@@ -92,8 +92,10 @@
       <h2>Writing</h2>
       {% for post in posts %}
       <a class="post-row" href="{{ base }}/writing/{{ post.slug }}/">
+        {% if post.thumb %}<span class="post-thumb"><img src="{{ post.thumb if post.thumb.startswith('http') else base ~ '/' ~ post.thumb }}" alt="" loading="lazy"></span>
+        {% else %}<span class="post-thumb post-thumb--empty" aria-hidden="true"><img src="{{ base }}/img/leaf-a.svg" alt=""></span>{% endif %}
         <span class="post-row-main"><span class="post-row-title">{{ post.title }}</span>{% if post.summary %}<span class="post-row-summary">{{ post.summary }}</span>{% endif %}</span>
-        <span class="label">{{ post.date_label }} · {{ post.minutes }} min</span>
+        <span class="label">{{ post.date_label }}</span>
       </a>
       {% endfor %}
     </section>

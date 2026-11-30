@@ -74,6 +74,8 @@ content:
       - { name: title, type: string, required: true }
       - { name: date, type: date }
       - { name: summary, type: text }
+      - { name: thumbnail, label: Thumbnail (optional — defaults to the first image in the post), type: image }
+      - { name: project, label: Related project (file name, e.g. homelab), type: string }
       - { name: draft, label: Draft (hide from site), type: boolean }
       - name: body
         label: Post (Markdown)

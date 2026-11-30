@@ -142,10 +142,11 @@ def load_posts():
             continue
         html, _ = render_md(body)
         html = enhance(html, sections=False)
-        words = len(re.sub(r"<[^>]+>", " ", html).split())
+        first_img = re.search(r'<img[^>]+src="([^"]+)"', html)
+        thumb = meta.get("thumbnail") or (first_img.group(1) if first_img else "")
         date = meta.get("date")
         meta.update(slug=re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem), html=html,
-                    minutes=max(1, round(words / 230)),
+                    thumb=thumb,
                     date_label=f"{date:%B} {date.day}, {date.year}" if hasattr(date, "strftime") else (date or ""))
         posts.append(meta)
     posts.sort(key=lambda p: str(p.get("date", "")), reverse=True)
