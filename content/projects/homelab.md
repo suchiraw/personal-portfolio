@@ -1,24 +1,34 @@
 ---
 title: Homelab
 order: 2
+featured: false
+draft: false
 kicker: Infrastructure
 status: In progress
 status_note: In progress · 2 of 7 milestones
-notes: [Config repo is private]
-summary: "An old gaming PC rebuilt as a private cloud: Proxmox, ZFS, local AI on a GTX 1070, deployed by GitOps."
-intro: An old gaming PC in the basement, rebuilt as a private cloud for my household — storage, media, local AI and app backends. It's reachable only from our phones, and every change ships through a pull request.
-tags: [Proxmox, Docker, Ollama]
-leaf: d
-leaf_flip: true
+notes:
+  - Config repo is private
+summary: >-
+  An old gaming PC rebuilt as a private cloud: Proxmox, ZFS, local AI on a GTX
+  1070, deployed by GitOps.
+intro: >-
+  An old gaming PC collecting dust in the basement, rebuilt as a private cloud
+  for my household storage, media, notes, a SQL database, local AI and personal
+  app backends. It's reachable only from our phones, co-built with a coding AI
+  agent and every change ships through a pull request.
+tags:
+  - Proxmox
+  - Docker
+  - Ollama
 facts:
-  - label: Role
-    value: Solo — design, build, run
+  - label: Project Type
+    value: Multi-Layer Infrastructure
   - label: Hardware
-    value: i5-9400F · GTX 1070 · 32 GB
+    value: i5-9400F | GTX 1070 | 32 GB RAM
   - label: Platform
-    value: Proxmox VE · Docker · ZFS
+    value: Proxmox VE | Docker | ZFS
   - label: Timeline
-    value: Nov 2026 — ongoing
+    value: Nov 2026 -- ongoing
 skills:
   - Proxmox VE
   - LXC
@@ -32,13 +42,18 @@ skills:
   - Ollama
   - Linux
   - AI-assisted development
+leaf: d
+leaf_flip: true
 ---
-
 ## The problem
 
-A 7-year-old gaming PC was sitting idle in the basement, while our media, notes and app ideas lived on scattered drives and cloud services. I wanted one place for storage, media, local AI and backends for personal apps. Only our two phones should be able to reach it, it should be manageable without walking downstairs, and it had to be safe to break things on.
+On one hand, I had a 7-year-old gaming PC was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibecoding via work -- I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only my & my wife's two phones should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
 
-## What I built
+On the metaphorical third hand, I estimated that I would need atleast a few weeks of hardcore systadmin level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibecoder's dream playground I wanted. 
+
+*"How might I find a way to use the AI tooling I have access to in a way that accelerates my build, while also mitigating risks/tradeoffs?"*
+
+## What we built
 
 <div class="cards" markdown="1">
 
@@ -49,7 +64,7 @@ Everything on the server is defined in one Git repo. Changes go through a pull r
 No open ports. Phones connect over a Tailscale mesh with HTTPS certificates, and secrets never touch Git.
 
 ### Local AI on an 8 GB GPU
-Open models via Ollama with a chat UI on my phone, plus private web search through self-hosted SearXNG.
+Open models via Ollama with a chat UI on my phone, plus private web search through self-hosted SearXNG. These LLMs can process the most sensitive data we want, inside our walls.
 
 ### Storage that forgives
 A ZFS mirror with automatic snapshots, migrated from two NTFS drives without losing the existing media library.
@@ -58,9 +73,9 @@ A ZFS mirror with automatic snapshots, migrated from two NTFS drives without los
 
 ## How it works
 
-Proxmox runs on the host. Docker lives in one unprivileged LXC container with the GTX 1070 shared into it, so the CPU without integrated graphics keeps a working host console and no single-GPU passthrough is needed. Each service is a Docker Compose stack in its own folder.
+Proxmox runs on the box. Docker lives in one unprivileged LXC container with the GTX 1070 shared into it, so the CPU without integrated graphics keeps a working host console and no single-GPU passthrough is needed. Each service is a Docker Compose stack in its own folder.
 
-Deployment is deliberately boring: a systemd timer runs a short shell script every five minutes that fetches `main`, resets to it and runs `docker compose up` for each stack, using secrets that exist only on the server. I chose a script I can read in one sitting over a GitOps tool, and that choice also made the AI workflow below safe.
+Deployment is deliberately boring and deterministic: a systemd timer runs a short shell script every five minutes that fetches `main`, resets to it and runs `docker compose up` for each stack, using secrets that exist only on the server. I chose a script I can read in one sitting over a GitOps tool, and that choice also made the AI workflow below safe.
 
 I built most of this with an AI coding agent, kept on a short leash: the repo is its only access, and every change is a pull request I review.
 
@@ -84,5 +99,5 @@ Seven milestones, each with a concrete "done when" test.
 
 1. **Old GPUs have a driver ceiling.** Pascal cards top out at NVIDIA's 580 branch, so on a new kernel the driver has to be built with DKMS. I kept an older kernel ready as a fallback.
 2. **Small models need guardrails.** With native tool calling, 8B models picked the wrong tools, and web results overflowed the default 4K context. Letting the UI run the search and raising context to 16K fixed both.
-3. **Order work around constraints.** While the ZFS mirror spent hours resilvering, I built local AI first because it runs on the SSD and GPU, not the disks.
-4. **Write it down as you go.** A runbook of every manual step and a log of every design decision made a full wipe and rebuild repeatable, and easy to hand to a collaborator.
+3. **Order work around constraints.** While the ZFS mirror spent hours resilvering, I built local AI first because it runs on the SSD and GPU, not the disks. Even planned MVPs can and should be done out of order if the moment calls for it
+4. **Write it down as you go.** A runbook of every manual step and a log of every design decision made a full wipe and rebuild repeatable, and easy to hand to a collaborator, human or AI agent.
