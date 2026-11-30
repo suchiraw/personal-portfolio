@@ -4,6 +4,7 @@ date: 2026-11-30
 summary: >-
   How I built my homelab with an AI coding agent, and why the actual problem to
   solve was getting a great harness around it.
+project: homelab
 draft: false
 ---
 I built most of [my homelab](/projects/homelab/) with an AI coding agent. It writes config files, scripts and docs far faster than I could. But any autonomous agent with that much reach into the machine that holds my personal files, runs the services I use daily & sits within my network should not be allowed to do its own thing. I spent a lot more time making sure the core of the design & build was anchored on setting up the right harness around the agent -- helpful enough to save me from hours of reading through troubleshooting/config docs, but on a short enough leash that I approve every change made.
