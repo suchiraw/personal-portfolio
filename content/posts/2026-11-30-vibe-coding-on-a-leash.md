@@ -26,4 +26,6 @@ Drafts each change on its own branch, updates the runbook, decision log and arch
 
 </div>
 
-The code pours out fast. My job is deciding what's worth building, reading every the "why" behind every command I approve on the agent's behalf, and keeping the harness tight enough that a bad idea dies in review instead of on the server. If a bad idea gets through, I can roll back just that step
+The code pours out fast. My job is deciding what's worth building, reading every the "why" behind every command I approve on the agent's behalf, and keeping the harness tight enough that a bad idea dies in review instead of on the server. If a bad idea gets through, I can roll back just that step.
+
+Is this way of working a lot more time consuming on my end versus installing Claude Code with root access on the box? Absolutely, but I think the time spent both teaches me a little bit about the inner workings of home labbing, and protects me from a whole bunch of potential nonsense along the way.
