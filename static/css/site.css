@@ -211,3 +211,31 @@ figure.illustration figcaption { margin-top: 12px; font-size: 13px; color: var(-
   .arch-host { padding: 14px; }
   .hero { padding: 80px 0 72px; }
 }
+
+/* ---------- about ---------- */
+.leaf--about { top: 700px; left: -250px; width: 400px; transform: rotate(32deg) scaleX(-1); opacity: 0.8; }
+.about { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; padding: 80px 0 100px; }
+.about-photo { flex: 0 1 340px; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; position: relative;
+  border: 1px solid var(--rim); box-shadow: 0 0 0 8px #0B1610, 0 0 0 9px var(--line), 0 0 50px rgba(62,224,122,0.16); background: var(--surface); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  font: 14px var(--mono); color: var(--faint); background: radial-gradient(ellipse at 50% 0%, rgba(62,224,122,0.18), var(--surface) 65%); }
+.photo-empty span { font-size: 12px; color: #6E8A7B; margin-top: 6px; }
+.about-text { flex: 999 1 420px; min-width: 0; }
+.about-text h1 { margin: 0; font-weight: 800; font-size: clamp(44px, 7vw, 64px); line-height: 1.05; letter-spacing: -0.035em; }
+.about-text .lede { margin-top: 18px; }
+.prose--about { margin-top: 32px; gap: 0; }
+.about-facts { margin: 36px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.about-facts > div { background: var(--surface-2); padding: 18px 22px; }
+.about-facts dt { margin-bottom: 6px; }
+.about-facts dd { margin: 0; font-size: 15px; color: var(--text); }
+.contact-intro { margin: -12px 0 32px; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 640px; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.contact-card { display: flex; flex-direction: column; gap: 6px; padding: 26px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.contact-card:hover { color: var(--text); border-color: var(--rim); box-shadow: 0 0 30px rgba(62,224,122,0.12); transform: translateY(-2px); }
+.contact-card svg { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
+.contact-card strong { font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.contact-card--primary { border-color: var(--rim); background: radial-gradient(ellipse at 0% 0%, rgba(62,224,122,0.14), var(--surface) 60%); }
+.contact-card--empty { border-style: dashed; border-color: var(--border); background: none; }
+.contact-card--empty strong { color: var(--faint); }
+@media (max-width: 760px) { .about { padding-top: 40px; gap: 40px; } .about-photo { flex-basis: 100%; } .about-facts { grid-template-columns: 1fr; } .leaf--about { display: none; } }

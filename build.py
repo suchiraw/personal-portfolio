@@ -148,6 +148,11 @@ def main():
     site = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
     base = os.environ.get("BASE_URL", site.get("base_url", "")).rstrip("/")
     projects, posts = load_projects(), load_posts()
+    about = None
+    about_path = ROOT / "content/about.md"
+    if about_path.exists():
+        about, body = read_md(about_path)
+        about["html"], _ = render_md(body)
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]))
@@ -167,8 +172,10 @@ def main():
         write(f"projects/{p['slug']}", "project.html", project=p)
     for p in posts:
         write(f"writing/{p['slug']}", "post.html", post=p)
+    if about:
+        write("about", "about.html", about=about)
     (OUT / ".nojekyll").touch()
-    print(f"Built {len(projects)} projects, {len(posts)} posts -> {OUT} (base '{base}')")
+    print(f"Built {len(projects)} projects, {len(posts)} posts{', about' if about else ''} -> {OUT} (base '{base}')")
 
 
 if __name__ == "__main__":

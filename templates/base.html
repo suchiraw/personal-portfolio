@@ -22,7 +22,13 @@
   <div class="wrap">
     <nav class="nav">
       <a class="wordmark" href="{{ base }}/">{{ site.handle }}<span>.</span></a>
-      {% block navlinks %}{% endblock %}
+      {% block navlinks %}
+      <div class="nav-links">
+        <a href="{{ base }}/#projects">Projects</a>
+        <a href="{{ base }}/about/">About</a>
+        <a href="{{ base }}/about/#contact">Contact</a>
+      </div>
+      {% endblock %}
     </nav>
     {% block content %}{% endblock %}
   </div>

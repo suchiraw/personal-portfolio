@@ -8,7 +8,8 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         {% if posts %}<a href="#writing">Writing</a>{% endif %}
-        <a href="#contact">Contact</a>
+        <a href="{{ base }}/about/">About</a>
+        <a href="{{ base }}/about/#contact">Contact</a>
       </div>
 {% endblock %}
 {% block content %}
@@ -100,7 +101,8 @@
     <footer id="contact" class="footer">
       <div>
         <h2>Say hello</h2>
-        {% if site.email %}<a class="accent-link" href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+        {% if site.email %}<a class="accent-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        {% else %}<a class="accent-link" href="{{ base }}/about/#contact">Contact me →</a>{% endif %}
       </div>
       <p class="label">© {{ site.year }} {{ site.name }}</p>
     </footer>

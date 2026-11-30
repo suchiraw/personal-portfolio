@@ -80,6 +80,29 @@ content:
         type: code
         options: { format: markdown }
 
+  - name: about
+    label: About page
+    type: file
+    path: content/about.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, type: string, hidden: true }
+      - { name: headline, label: Headline under your name, type: text }
+      - { name: photo, label: Photo, type: image }
+      - { name: photo_alt, label: Photo description (for screen readers), type: string }
+      - name: facts
+        label: Quick facts
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: value, type: string }
+      - { name: contact_intro, label: Text above the contact cards, type: text }
+      - name: body
+        label: Bio (Markdown)
+        type: code
+        options: { format: markdown }
+
   - name: site
     label: Home page & settings
     type: file

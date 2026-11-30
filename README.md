@@ -9,6 +9,7 @@ text never touches the layout. Deploying is manual for now (see "Going live").
 site.yml                    home page text, links, skills, base path
 content/projects/*.md       one file per project (fields at the top, page text below)
 content/projects/*.hero.html   optional custom block under a project's header (e.g. a diagram)
+content/about.md            About page: photo, headline, bio, quick facts (contact cards use site.yml links + email)
 content/posts/*.md          blog posts (the Writing section appears once there is one)
 static/img/                 images: screenshots, leaves, illustrations
 templates/  static/css/     design
@@ -24,6 +25,11 @@ GitHub and open this repo. "Projects", "Writing" and "Home page & settings" appe
 **On GitHub:** open any file and click the pencil icon.
 
 **In Obsidian:** open the `content/` folder as a vault and commit with the Obsidian Git plugin.
+
+### About page
+
+Edit `content/about.md`. Put your photo in `static/img/` (e.g. `me.jpg`) and set `photo: img/me.jpg`.
+A portrait (taller than wide) photo fits best. The contact cards come from `email` and `links` in `site.yml`.
 
 ### Adding a project
 
