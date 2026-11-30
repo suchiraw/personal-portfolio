@@ -9,7 +9,7 @@ facts:
   - label: Work
     value: AI/ML Product Management
   - label: Off the clock
-    value: Side projects, amateur paleontology, permaculture, 3D Printing
+    value: Side projects, amateur paleontology, permaculture, 3D printing
 contact_intro: >+
   The best way to reach me is email or LinkedIn. I'm always happy to make new
   connections & to talk AI/ML product, data, home labs, or building with AI.
