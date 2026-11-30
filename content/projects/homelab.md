@@ -13,9 +13,9 @@ summary: >-
   1070, deployed by GitOps.
 intro: >-
   An old gaming PC collecting dust in the basement, rebuilt as a private cloud
-  for my household storage, media, notes, a SQL database, local AI and personal
+  for my household: storage, media, notes, a SQL database, local AI and personal
   app backends. It's reachable only from our phones, co-built with a coding AI
-  agent and every change ships through a pull request.
+  agent, and every change ships through a pull request.
 tags:
   - Proxmox
   - Docker
@@ -47,9 +47,9 @@ leaf_flip: true
 ---
 ## The problem
 
-On one hand, I had a 7-year-old gaming PC was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibecoding via work -- I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only my & my wife's two phones should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
+On one hand, I had a 7-year-old gaming PC that was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibe coding via work, I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only my phone and my wife's should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
 
-On the metaphorical third hand, I estimated that I would need atleast a few weeks of hardcore systadmin level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibecoder's dream playground I wanted. 
+On the metaphorical third hand, I estimated that I would need at least a few weeks of hardcore sysadmin-level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibe coder's dream playground I wanted. 
 
 *"How might I find a way to use the AI tooling I have access to in a way that accelerates my build, while also mitigating risks/tradeoffs?"*
 
@@ -99,5 +99,5 @@ Seven milestones, each with a concrete "done when" test.
 
 1. **Old GPUs have a driver ceiling.** Pascal cards top out at NVIDIA's 580 branch, so on a new kernel the driver has to be built with DKMS. I kept an older kernel ready as a fallback.
 2. **Small models need guardrails.** With native tool calling, 8B models picked the wrong tools, and web results overflowed the default 4K context. Letting the UI run the search and raising context to 16K fixed both.
-3. **Order work around constraints.** While the ZFS mirror spent hours resilvering, I built local AI first because it runs on the SSD and GPU, not the disks. Even planned MVPs can and should be done out of order if the moment calls for it
+3. **Order work around constraints.** While the ZFS mirror spent hours resilvering, I built local AI first because it runs on the SSD and GPU, not the disks. Even planned MVPs can and should be done out of order if the moment calls for it.
 4. **Write it down as you go.** A runbook of every manual step and a log of every design decision made a full wipe and rebuild repeatable, and easy to hand to a collaborator, human or AI agent.

@@ -2,7 +2,7 @@ name: Suchira Weerasooriya
 handle: SW
 kicker: DIYer | Tinkerer | Builder
 intro: >-
-  Welcome to my personal page, this is my quasi-professional little corner of
+  Welcome to my personal page! This is my quasi-professional little corner of
   the world where I get to share my take on the stuff I've built, how I thought
   through the build & what I learned along the way. 
 
@@ -22,11 +22,11 @@ skills:
     items:
       - Claude | Claude Code
       - Hermes | Qwen3 | Gemma4
-      - Github
+      - GitHub
   - title: Personal App Stack
     items:
-      - "React Native "
-      - Exp
+      - React Native
+      - Expo
       - Local-First Design
   - title: Personal Cloud Stack
     items:
