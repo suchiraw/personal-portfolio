@@ -29,7 +29,35 @@ def read_md(path):
     return meta, body.strip()
 
 
+LIST_ITEM = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+")
+
+
+def normalize_lists(body):
+    """Accept lists the way Obsidian writes them: no blank line before the list,
+    and tab or 2-space indents for sub-items (Python-Markdown wants 4)."""
+    out, prev_is_item, prev_blank = [], False, True
+    for line in body.split("\n"):
+        line = line.replace("\t", "    ")
+        m = LIST_ITEM.match(line)
+        if m:
+            indent = len(m.group(1))
+            if indent and indent % 4:            # 2- or 3-space levels -> 4 per level
+                level = round(indent / 2) if indent % 2 == 0 else round(indent / 3)
+                line = " " * (4 * level) + line.lstrip()
+            if not prev_is_item and not prev_blank and indent == 0:
+                out.append("")                   # blank line before a list
+            prev_is_item = True
+        elif line.strip() == "":
+            prev_is_item = False if not prev_is_item else prev_is_item
+        elif not line.startswith("    "):
+            prev_is_item = False
+        prev_blank = line.strip() == ""
+        out.append(line)
+    return "\n".join(out)
+
+
 def render_md(body):
+    body = normalize_lists(body)
     md = markdown.Markdown(extensions=["toc", "md_in_html", "tables", "attr_list", "fenced_code"],
                            extension_configs={"toc": {"permalink": False}})
     html = md.convert(body)
