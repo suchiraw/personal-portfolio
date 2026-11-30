@@ -151,7 +151,7 @@ h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.02em; margin: 0; }
 .prose ol { list-style: none; counter-reset: n; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .prose ol > li { counter-increment: n; position: relative; padding: 22px 0 22px 48px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.65; }
 .prose ol ol, .prose ol ul { list-style: lower-alpha; counter-reset: none; border: none; margin: 10px 0 0; padding-left: 22px; }
-.prose ol ol > li, .prose ol ul > li { display: list-item; position: static; padding: 4px 0; border: none; font-size: 16px; color: var(--muted); }
+.prose ol ol > li, .prose ol ul > li { counter-increment: none; display: list-item; position: static; padding: 4px 0; border: none; font-size: 16px; color: var(--muted); }
 .prose ol ol > li::before, .prose ol ul > li::before { content: none; }
 .prose ol ol > li::marker, .prose ol ul > li::marker { color: var(--accent); font-family: var(--mono); font-size: 14px; }
 .prose ol > li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: 26px; font: 14px var(--mono); color: var(--accent); }

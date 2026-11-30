@@ -21,16 +21,16 @@ facts:
   - label: Stack
     value: React Native · Expo
   - label: Timeline
-    value: "[e.g. 3 months, 2026]"
+    value: 2 days
 gallery:
   - caption: Today
-    image: ""
+    image: img/dailies/today.png
   - caption: Schedule
-    image: ""
+    image: img/dailies/schedule.png
   - caption: Log
-    image: ""
+    image: img/dailies/log.png
   - caption: Insights
-    image: ""
+    image: img/dailies/insights.png
 skills:
   - React Native
   - Expo
