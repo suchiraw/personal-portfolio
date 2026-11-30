@@ -2,23 +2,27 @@
 title: Dailies
 order: 1
 featured: true
+draft: false
 kicker: Android app
 status: Live
-summary: My one-stop shop for habit tracking, checklists & a personal leaderboard that gamifies healthy self-improvement in a fun way.
-intro: My one-stop shop for habit tracking, checklists & a personal leaderboard that gamifies healthy self-improvement in a fun way.
+summary: >-
+  My one-stop shop for habit tracking, checklists & a personal leaderboard that
+  gamifies healthy self-improvement in a fun way.
+intro: >-
+  My one-stop shop for habit tracking, checklists & a personal leaderboard that
+  gamifies healthy self-improvement in a fun way.
 tags:
   - React Native
   - Expo
   - Material 3
-leaf: c
 links:
   - label: Try the live demo ↗
     url: https://dailychecklist.expo.app
   - label: Showcase repo
     url: https://github.com/suchiraw/dailies-demo
 facts:
-  - label: Role
-    value: Solo
+  - label: Project Type
+    value: Personal Android App
   - label: Platform
     value: Android | Web Demo
   - label: Stack
@@ -41,8 +45,9 @@ skills:
   - Material 3 theming
   - Data visualization
   - Offline-first storage
+leaf: c
+leaf_flip: false
 ---
-
 ## The problem
 
 Life has become so **busy** for me in the past little while: more scope at work, a bigger house & a beautiful family -- all positive, healthy signs of "growing up". 
