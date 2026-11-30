@@ -1,6 +1,9 @@
 ---
 title: About
-headline: Product leader by day, DIY enthusiast by night.
+headline: >-
+  Product leader by day, DIY enthusiast by night. My opinions & experiences
+  shared with you are my own and not representative of any current or past
+  employer of mine.
 photo: img/pic.png
 photo_alt: Portrait of Suchira Weerasooriya
 facts:
