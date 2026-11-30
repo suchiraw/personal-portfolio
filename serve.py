@@ -1,10 +1,11 @@
 """Local preview: builds the site, serves it at http://localhost:8000 and rebuilds whenever
-you save a file in content/, templates/, static/ or site.yml. Refresh the browser to see changes.
+you save a file in content/, templates/, static/, site.yml or build.py. Refresh the browser to see changes.
 
     python serve.py          # Ctrl+C to stop
 """
 import functools
 import http.server
+import importlib
 import os
 import threading
 import time
@@ -15,7 +16,7 @@ os.environ["BASE_URL"] = ""   # local preview runs at the root, not /personal-po
 import build  # noqa: E402  (must come after BASE_URL is set)
 
 ROOT = Path(__file__).parent
-WATCH = [ROOT / "content", ROOT / "templates", ROOT / "static", ROOT / "site.yml"]
+WATCH = [ROOT / "content", ROOT / "templates", ROOT / "static", ROOT / "site.yml", ROOT / "build.py"]
 PORT = 8000
 
 
@@ -28,6 +29,7 @@ def snapshot():
 
 def rebuild():
     try:
+        importlib.reload(build)   # pick up changes to build.py too
         build.main()
     except Exception:
         traceback.print_exc()

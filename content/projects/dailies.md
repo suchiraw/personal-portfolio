@@ -58,7 +58,10 @@ From there, I knew that solving for the JTBD (Job-to-be-done for you non product
 - Make feedback easy to find, and easy to action
 
 Surely a day with Claude could wrap this up into a neat little android app, right?
-## What we built - Claude writes the PRs, I approve, test, and give feedback for the next build
+
+## What we built
+
+The workflow: Claude writes the PRs, and I approve, test, and give feedback for the next build.
 
 <div class="cards" markdown="1">
 
