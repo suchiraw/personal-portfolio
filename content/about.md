@@ -1,6 +1,7 @@
 ---
 title: About
 headline: Product leader by day, DIY enthusiast & builder of useful projects by night.
+photo: img/pic.png
 photo_alt: Portrait of Suchira Weerasooriya
 facts:
   - label: Based in
