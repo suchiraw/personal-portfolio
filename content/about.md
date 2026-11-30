@@ -16,7 +16,7 @@ contact_intro: >+
 
 ...
 ---
-For as long as I can remember, I have been obsessed with trying to answer just one question that I love to apply in just about any context: "How does <thing> actually work?" 
+For as long as I can remember, I have been obsessed with trying to answer just one question that I love to apply in just about any context: *"How does it actually work?"* 
 
 From figuring out how to build enterprise grade recommender systems from scratch in my work, trying to turn an acre of sterile suburban lawn into a food forest & pontificating how exactly the 60 million year old shark tooth that sits on my desk is still sharp enough to open letters with.
 
