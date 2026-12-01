@@ -5,7 +5,7 @@ featured: false
 draft: false
 kicker: Infrastructure
 status: In progress
-status_note: In progress · 2 of 7 milestones
+status_note: In progress · 3 of 7 milestones
 notes:
   - Config repo is private
 summary: >-
@@ -89,8 +89,8 @@ Seven milestones, each with a concrete "done when" test.
 |---|---|---|
 | 01 | Foundation: Proxmox, ZFS, Tailscale, GitOps, backups | Nearly done |
 | 05 | Local AI: Ollama, Open WebUI, private web search | Done |
-| 02 | Media: Jellyfin and request flow, Pi-hole DNS, uptime alerts | Next |
-| 03 | Voice → Obsidian: car dictation becomes a Markdown note | Planned |
+| 02 | Media + monitoring: Jellyfin and request flow, VPN downloads, uptime alerts | Done |
+| 03 | Voice → Obsidian: car dictation becomes a Markdown note | Next |
 | 04 | Data platform: Postgres + pgvector, DuckDB + dbt, masked uploads, Metabase | Planned |
 | 06 | Custom apps: a reusable template, starting with a job-hunt helper | Planned |
 | 07 | Home Assistant: local smart-home control that works offline | Planned |
