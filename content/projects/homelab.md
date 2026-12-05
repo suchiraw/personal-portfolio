@@ -31,7 +31,8 @@ facts:
     value: Nov 2026 -- ongoing
 gallery:
   - caption: Architecture
-    image: img/arch.png
+    image: img/homelab-architecture.png
+    style: wide
 skills:
   - Proxmox VE
   - LXC
@@ -92,7 +93,7 @@ Seven milestones, each with a concrete "done when" test.
 |---|---|---|
 | 01 | Foundation: Proxmox, ZFS, Tailscale, GitOps, backups | Nearly done |
 | 05 | Local AI: Ollama, Open WebUI, private web search | Done |
-| 02 | Media + monitoring: Jellyfin and request flow, VPN downloads, uptime alerts | Done |
+| 02 | Media + monitoring: Jellyfin library, GPU transcoding, subtitles, uptime alerts | Done |
 | 03 | Voice → Obsidian: car dictation becomes a Markdown note | Next |
 | 04 | Data platform: Postgres + pgvector, DuckDB + dbt, masked uploads, Metabase | Planned |
 | 06 | Custom apps: a reusable template, starting with a job-hunt helper | Planned |

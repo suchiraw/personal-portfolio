@@ -13,7 +13,7 @@ summary: >-
   server, and a tiny watchdog on a Raspberry Pi that notices when the server
   itself goes dark.
 intro: >-
-  Once downloads and streaming started running unattended, I needed to know when
+  Once the media server became something the household relied on, I needed to know when
   something broke before my wife did. The catch: a monitor living on the server
   can't tell you the server is down. So the watching is split across two machines,
   and both post to a private Discord channel.
@@ -46,7 +46,7 @@ leaf_flip: true
 <!-- DRAFT (Claude's wording): rewrite in your own voice -->
 
 The homelab went from "thing I tinker with" to "thing the household uses" the day the media stack
-started handling requests on its own. That changes the question from *does it work?* to *how do I
+became part of our evenings. That changes the question from *does it work?* to *how do I
 find out when it doesn't?*
 
 The obvious answer, a monitoring app on the server, has a blind spot: if the server loses power or
@@ -59,7 +59,7 @@ arrive when the thing being watched is completely gone.
 
 ### App checks on the server
 Uptime Kuma runs as one more Docker stack and checks every service each minute: Jellyfin, the
-request app, the download apps, the VPN container, local AI and Proxmox itself.
+media apps, subtitles, local AI and Proxmox itself.
 
 ### A watchdog on separate hardware
 A ~40-line Bash script on a Raspberry Pi Zero W runs every two minutes and checks the three things the
