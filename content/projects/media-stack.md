@@ -71,5 +71,5 @@ Phones reach Jellyfin over Tailscale with real HTTPS certificates. Nothing is ex
 
 1. **"Supported" isn't the same as "works".** The LG TV's Jellyfin app claimed it could play Opus audio, which most of the shows uses, and then garbled it. Instead of transcoding every episode, a one-off script added an AAC copy of each Opus/FLAC track and kept the originals.
 2. **Ask a GPU for only what you need.** Requesting "all" NVIDIA capabilities quietly included the display stack, which needs a device a headless server doesn't have. `compute,video,utility` was enough for transcoding.
-3. **Error messages are usually honest.** Every app hiccup (an empty port-forwarding username, a stale server list, a 403 from anywhere) was spelled out in the container logs. Reading them line by line beat guessing every time.
+3. **Error messages are usually honest.** Every app hiccup (a timeout, a stale server list, a 403 from anywhere) was spelled out in the container logs. Reading them line by line beat guessing every time.
 4. **Make the first run safe.** The library sorter only wrote a plan file until I'd reviewed it, and a ZFS snapshot from that morning was the undo button. Moving 2+ TB felt low-stakes because of that.
