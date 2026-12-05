@@ -29,6 +29,9 @@ facts:
     value: Proxmox VE | Docker | ZFS
   - label: Timeline
     value: Nov 2026 -- ongoing
+gallery:
+  - caption: Architecture
+    image: img/arch.png
 skills:
   - Proxmox VE
   - LXC
