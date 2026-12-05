@@ -5,7 +5,7 @@ featured: false
 draft: false
 kicker: Self-hosted apps
 status: Live
-status_note: Live · part of the Homelab
+status_note: Live | part of the Homelab
 summary: >-
   A private Netflix for the house. Owned media files sit on the server, metadata
   & subtitles are automatically managed, and a properly organized library is
@@ -63,7 +63,7 @@ Sonarr (shows) and Radarr (movies) manage the library, its categorizations & org
 Jellyfin uses the GTX 1070's NVENC to convert video on the fly for phones, TVs and remote streaming, shared into the container rather than passed through to a VM.
 
 ### Out the gate - a library that sorted itself
-A small plan → review → apply script sorted ~2 TB of legacy folders into movies, TV and anime before any of the apps saw them. Then Sonarr and Radarr took over the cleaned-up library.
+A small plan → review → apply script sorted ~2 TB of legacy folders into movies and TV before any of the apps saw them. Then Sonarr and Radarr took over the cleaned-up library.
 
 </div>
 
