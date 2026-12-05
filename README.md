@@ -57,6 +57,9 @@ Writing conventions:
 - **Tables:** a cell containing just `Done`, `Live`, `In progress`, `Nearly done`, `Next` or
   `Planned` becomes a status pill.
 - **Images:** put them in `static/img/` and reference them as `img/name.png`.
+- **Screenshots** (the `gallery:` list) use a tall phone frame by default. For a desktop or web
+  screenshot add `style: wide` to that entry (or pick **Frame → wide** in Pages CMS): it spans the
+  row, keeps its own shape and is capped at 820 px wide.
 - `draft: true` hides a project or post.
 - **Links to your own pages** start with `/`, e.g. `[my homelab](/projects/homelab/)` — the base path is added for you.
 
