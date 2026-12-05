@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block title %}{{ project.title }} | {{ site.name }}{% endblock %}
 {% block description %}{{ project.summary | md | striptags }}{% endblock %}
 {% block decor %}
   <img class="leaf leaf--project{% if project.leaf_flip %} leaf--flip{% endif %}" src="{{ base }}/img/leaf-{{ project.leaf or 'c' }}.svg" alt="" aria-hidden="true">
 {% endblock %}
 {% block content %}
     <header class="project-hero">
-      <p class="kicker">Project {{ project.number }} · {{ project.kicker }}</p>
+      <p class="kicker">Project {{ project.number }} | {{ project.kicker }}</p>
       <h1 class="gradient-text">{{ project.title }}</h1>
       <div class="lede">{{ (project.intro or project.summary) | md }}</div>
       <div class="actions">
