@@ -3,23 +3,24 @@ title: Home Media Stack
 order: 3
 featured: false
 draft: true
-kicker: Self-hosting
+kicker: Self-hosted apps
 status: Live
 status_note: Live · part of the Homelab
 notes:
   - Runs on my Homelab
 summary: >-
-  A private Netflix for the house: request a title on your phone, and it gets
-  found, downloaded over a VPN, filed and ready to stream in Jellyfin.
+  A private Netflix for the house. Owned media files sit on the server, metadata
+  & subtitles are automatically managed, and a properly organized library is
+  ready to stream in Jellyfin.
 intro: >-
   Two drives of media from my old Windows server, turned into a self-running
-  library. Anyone in the house can request a movie or show from their phone,
+  library. Anyone in the house can fire up a movie or show from their device,
   and the stack handles the rest, from searching to subtitles, with the GPU
   transcoding for whatever screen it ends up on.
 tags:
   - Jellyfin
   - Docker
-  - VPN
+  - Bazarr
 facts:
   - label: Project Type
     value: Self-hosted media service
