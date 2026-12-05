@@ -51,7 +51,7 @@ On one hand, I had a 7-year-old gaming PC that was sitting idle in the basement 
 
 On the metaphorical third hand, I estimated that I would need at least a few weeks of hardcore sysadmin-level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibe coder's dream playground I wanted. 
 
-*"How might I find a way to use the AI tooling I have access to in a way that accelerates my build, while also mitigating risks/tradeoffs?"*
+*"**How might I** find a way to use the AI tooling I have access to in a way that accelerates my build, while also mitigating risks/tradeoffs?"*
 
 ## What we built
 
