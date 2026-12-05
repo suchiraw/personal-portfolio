@@ -31,7 +31,7 @@ facts:
     value: Nov 2026 -- ongoing
 gallery:
   - caption: Architecture
-    image: img/arch.png
+    image: img/homelab-architecture.png
     style: wide
 skills:
   - Proxmox VE

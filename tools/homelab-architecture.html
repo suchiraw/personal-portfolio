@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../static/css/site.css">
+<style>
+@font-face { font-family: "JetBrains Mono"; src: url("file:///mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("file:///mnt/skills/examples/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf"); font-weight: 600; }
+body { background: var(--bg); padding: 0; margin: 0; }
+#shot { width: 1100px; padding: 0; }
+#shot .arch { margin: 0; border: none; border-radius: 0; }
+.svc .grp { border: none; padding: 5px 2px 5px 0; color: var(--faint); }
+.svc .next { border-style: dashed; color: var(--faint); }
+.arch-foot { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.node small { display:block; margin-top:6px; font: 12px var(--mono); color: #6E8A7B; }
+</style></head><body>
+<div id="shot"><div class="arch">
+  <p class="label">Architecture</p>
+  <div class="arch-row">
+    <div class="arch-col">
+      <div class="node"><strong>Phones &amp; PC</strong><span>The only clients</span></div>
+      <div class="node"><strong>GitHub</strong><span>PR → review → merge to main</span></div>
+      <div class="node node--water"><strong>Pi Zero W</strong><span>Pi-hole · watchdog</span><small>alerts → Discord</small></div>
+    </div>
+    <div class="arch-links">
+      <span>Tailscale →</span>
+      <span>pull every 5 min →</span>
+      <span>pings host →</span>
+    </div>
+    <div class="arch-host">
+      <p class="label">Proxmox host · GTX 1070</p>
+      <div class="arch-inner">
+        <div class="node node--wide">
+          <strong>Docker container (LXC) + shared GPU</strong>
+          <div class="svc"><span class="on">GitOps sync</span><span>Homepage</span><span>Uptime Kuma</span></div>
+          <div class="svc"><span class="grp">media</span><span>Jellyfin</span><span>Seerr</span><span>Sonarr · Radarr</span><span>Bazarr</span><span>qBittorrent via VPN</span></div>
+          <div class="svc"><span class="grp">ai</span><span>Ollama</span><span>Open WebUI</span><span>SearXNG</span></div>
+          <div class="svc"><span class="next">next: notes · data · apps</span></div>
+        </div>
+        <div class="node--stack">
+          <div class="node node--water"><strong>ZFS mirror</strong><span>2 × 4 TB · media + data</span></div>
+          <div class="node node--water"><strong>SSD thin pool</strong><span>containers · models</span></div>
+        </div>
+      </div>
+      <p class="arch-foot">No inbound ports. Downloads only through the VPN. Snapshots hourly / daily / monthly; weekly container backups.</p>
+    </div>
+  </div>
+</div></div>
+</body></html>
