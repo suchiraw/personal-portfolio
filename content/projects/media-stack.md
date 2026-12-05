@@ -50,7 +50,7 @@ I wanted something more streamlined, that didn't involve me hand renaming dozens
 
 <div class="cards" markdown="1">
 
-### Request → watch, hands-off
+### Organize the chaos
 Sonarr (shows) and Radarr (movies) manage the library, its categorizations & organization. They are then handed off to Bazarr to add proper subtitles, finally, Jellyfin plays it on any screen in the house or Tailscale network.
 
 ### GPU transcoding
