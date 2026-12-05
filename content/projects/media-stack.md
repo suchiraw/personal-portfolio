@@ -31,6 +31,7 @@ facts:
 gallery:
   - caption: Rowan Atkinson as Edmund Blackadder - quite the classic
     image: img/media stack.png
+    style: wide
 skills:
   - Docker Compose
   - Jellyfin

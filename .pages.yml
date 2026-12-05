@@ -50,6 +50,11 @@ content:
         fields:
           - { name: caption, type: string }
           - { name: image, type: image }
+          - name: style
+            label: Frame
+            type: select
+            description: "phone = tall phone frame (default); wide = desktop/web screenshot, keeps its shape"
+            options: { values: [phone, wide] }
       - { name: skills, label: Skills used, type: string, list: true }
       - name: leaf
         label: Leaf illustration

@@ -31,7 +31,8 @@
     {% if project.gallery %}
     <div class="gallery">
       {% for shot in project.gallery %}
-        {% if shot.image %}<figure class="shot"><a class="phone" href="{{ base }}/{{ shot.image }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ shot.image }}" alt="{{ project.title }}: {{ shot.caption }} screen" loading="lazy"></a><figcaption>{{ shot.caption }}</figcaption></figure>
+        {% if shot.image and shot.style == "wide" %}<figure class="shot shot--wide"><a class="screen" href="{{ base }}/{{ shot.image | urlencode }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ shot.image | urlencode }}" alt="{{ project.title }}: {{ shot.caption }}" loading="lazy"></a><figcaption>{{ shot.caption }}</figcaption></figure>
+        {% elif shot.image %}<figure class="shot"><a class="phone" href="{{ base }}/{{ shot.image | urlencode }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ shot.image | urlencode }}" alt="{{ project.title }}: {{ shot.caption }} screen" loading="lazy"></a><figcaption>{{ shot.caption }}</figcaption></figure>
         {% else %}<figure class="shot"><div class="phone phone--empty">{{ shot.caption }}</div></figure>{% endif %}
       {% endfor %}
     </div>
