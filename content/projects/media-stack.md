@@ -15,7 +15,7 @@ summary: >-
 intro: >-
   Two drives of media from my old Windows server, turned into a self-running
   library. Anyone in the house can fire up a movie or show from their device,
-  and the stack handles the rest, from searching to subtitles, with the GPU
+  and the stack handles the rest, organization to subtitles, with the GPU
   transcoding for whatever screen it ends up on.
 tags:
   - Jellyfin
