@@ -22,7 +22,7 @@ skills:
     items:
       - Claude | Claude Code
       - Hermes | Qwen3 | Gemma4
-      - GitHub
+      - GitHub | GitOps
   - title: Personal App Stack
     items:
       - React Native
@@ -30,8 +30,9 @@ skills:
       - Local-First Design
   - title: Personal Cloud Stack
     items:
-      - Proxmox | LXC | Docker
-      - ZFS | Tailscale
-      - GitOps | Ollama
+      - Proxmox | LXC | Docker | ZFS
+      - Tailscale
+      - Ollama | OpenwebUI
       - Jellyfin | *arr stack
+      - Uptime Kuma | Raspberry Pi Watchdog
 base_url: /personal-portfolio
