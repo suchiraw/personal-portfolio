@@ -34,5 +34,6 @@ skills:
       - Tailscale
       - Ollama | OpenwebUI
       - Jellyfin | *arr stack
-      - Uptime Kuma | Raspberry Pi Watchdog | Discord Webhook
+      - "Uptime Kuma | Raspberry Pi Watchdog "
+      - Discord Webhook
 base_url: /personal-portfolio
