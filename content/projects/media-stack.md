@@ -20,7 +20,7 @@ intro: >-
 tags:
   - Jellyfin
   - Docker
-  - Bazarr
+  - Bazarr / Sonarr / Radarr
 facts:
   - label: Project Type
     value: Self-hosted media service
