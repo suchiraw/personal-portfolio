@@ -32,6 +32,7 @@ facts:
 gallery:
   - caption: Architecture
     image: img/arch.png
+    style: wide
 skills:
   - Proxmox VE
   - LXC
