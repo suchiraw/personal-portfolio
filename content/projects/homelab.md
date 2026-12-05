@@ -5,7 +5,7 @@ featured: false
 draft: false
 kicker: Infrastructure
 status: In progress
-status_note: In progress · 3 of 7 milestones
+status_note: In progress | 3 of 7 milestones
 notes:
   - Config repo is private
 summary: >-
