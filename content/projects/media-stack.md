@@ -42,7 +42,7 @@ leaf_flip: false
 ---
 ## The problem
 
-Before the move, our media lived on two NTFS drives in a Windows box running Plex, with folder names straight out of whatever original copy they came from: dvd/blue-ray rips, movies, TV and shows mixed together, duplicates across both drives. Quality was all over the place, we watch a lot of subtitled media & that metadata sat totally unmanaged.
+Before the move, our media lived on two NTFS drives in a Windows box running Plex, with folder names straight out of whatever vhs/dvd/blue-ray original that they were digitized from: movies and shows mixed together, duplicates across both drives. Quality was all over the place, with a lot of subtitled media & that metadata sat totally unmanaged.
 
 I wanted something more streamlined, that didn't involve me hand renaming dozens of files and personally using trial/error for hunting down working subtitles for the entire library.
 
