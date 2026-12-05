@@ -29,6 +29,7 @@ content:
       - { name: summary, label: Card summary (home page), type: text }
       - { name: intro, label: Intro (top of project page), type: text }
       - { name: tags, label: Card tags, type: string, list: true }
+      - { name: thumbnail, label: Card thumbnail (optional — defaults to the first screenshot), type: image }
       - name: links
         label: Buttons
         type: object

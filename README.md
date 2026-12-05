@@ -60,6 +60,8 @@ Writing conventions:
 - **Screenshots** (the `gallery:` list) use a tall phone frame by default. For a desktop or web
   screenshot add `style: wide` to that entry (or pick **Frame → wide** in Pages CMS): it spans the
   row, keeps its own shape and is capped at 820 px wide.
+- **Card thumbnails:** smaller project cards on the home page show the project's first screenshot.
+  Set `thumbnail: img/name.png` to pick a different image; with neither, a leaf placeholder shows.
 - `draft: true` hides a project or post.
 - **Links to your own pages** start with `/`, e.g. `[my homelab](/projects/homelab/)` — the base path is added for you.
 

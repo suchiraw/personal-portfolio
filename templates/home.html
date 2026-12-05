@@ -55,6 +55,9 @@
         {% endfor %}
         {% for p in rest %}
           <a class="project-card" href="{{ base }}/projects/{{ p.slug }}/">
+            {% set thumb = p.thumbnail or ((p.gallery or []) | selectattr("image") | map(attribute="image") | first) %}
+            {% if thumb %}<div class="card-thumb"><img src="{{ base }}/{{ thumb | urlencode }}" alt="" loading="lazy"></div>
+            {% else %}<div class="card-thumb card-thumb--empty"><img src="{{ base }}/img/leaf-{{ p.leaf or 'c' }}.svg" alt=""></div>{% endif %}
             <div class="card-top">
               <span class="label">{{ p.number }} · {{ p.kicker }}</span>
               <span class="pill pill--{{ p.status_class }}">{{ p.status }}</span>
