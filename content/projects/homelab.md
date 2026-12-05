@@ -96,7 +96,7 @@ Seven milestones, each with a concrete "done when" test.
 | 02 | Media + monitoring: Jellyfin library, GPU transcoding, subtitles, uptime alerts | Done |
 | 03 | Voice → Obsidian: car dictation becomes a Markdown note | Next |
 | 04 | Data platform: Postgres + pgvector, DuckDB + dbt, masked uploads, Metabase | Planned |
-| 06 | Custom apps: a reusable template, starting with a job-hunt helper | Planned |
+| 06 | Custom apps: a reusable template | Planned |
 | 07 | Home Assistant: local smart-home control that works offline | Planned |
 
 ## Lessons learned
