@@ -28,6 +28,9 @@ facts:
     value: "Jellyfin | *arr "
   - label: Timeline
     value: 3 days
+gallery:
+  - caption: Rowan Atkinson as Edmund Blackadder - quite the classic
+    image: img/media stack.png
 skills:
   - Docker Compose
   - Jellyfin
