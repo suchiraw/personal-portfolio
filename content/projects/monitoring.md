@@ -80,5 +80,5 @@ The watchdog keeps a tiny bit of state per check: a failure counter and a "down"
 
 1. **A monitor can't report its own death.** Whatever watches the server has to live somewhere else, even if that somewhere is a $15 board.
 2. **Fit the job to the hardware you have.** The Pi Zero W couldn't run the planned tool, but it was plenty for a shell script with `ping` and `curl`.
-3. **Design for quiet.** Two-miss thresholds and one alert per outage are what keep alerts worth reading. A channel that cries wolf gets muted.
+3. **Design for quiet.** Two-miss thresholds and one alert per outage are what keep alerts worth reading. A channel full of slop gets mentally tuned out.
 4. **Test the failure, not just the setup.** "The script runs" proves very little; stopping the container and watching the alerts arrive proves the whole chain.
