@@ -6,8 +6,6 @@ draft: false
 kicker: Self-hosted apps
 status: Live
 status_note: Live · part of the Homelab
-notes:
-  - Runs on my Homelab
 summary: >-
   A private Netflix for the house. Owned media files sit on the server, metadata
   & subtitles are automatically managed, and a properly organized library is
