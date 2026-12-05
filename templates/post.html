@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}{{ post.title }} · {{ site.name }}{% endblock %}
+{% block title %}{{ post.title }} | {{ site.name }}{% endblock %}
 {% block description %}{{ (post.summary or post.title) | md | striptags }}{% endblock %}
 {% block decor %}
   <img class="leaf leaf--post" src="{{ base }}/img/leaf-a.svg" alt="" aria-hidden="true">
 {% endblock %}
 {% block content %}
     <header class="post-hero">
-      <p class="kicker">Writing · {{ post.date_label }}</p>
+      <p class="kicker">Writing | {{ post.date_label }}</p>
       <h1 class="gradient-text">{{ post.title }}</h1>
       {% if post.summary %}<div class="lede">{{ post.summary | md }}</div>{% endif %}
       {% if post.project_ref %}

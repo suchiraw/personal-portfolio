@@ -11,7 +11,7 @@ I built most of [my homelab](/projects/homelab/) with an AI coding agent. It wri
 
 <figure class="illustration" markdown="1">
 <div class="frame"><img src="img/llm-harness-agent.png" alt="Sketch: a many-eyed green creature labeled LLM, wearing a smiley-face mask, strapped into a harness. Its tail narrows into a small creature labeled agent, which sprays a rainbow stream of code labeled your code."></div>
-<figcaption>The model is the creature, the harness is what keeps it pointed somewhere useful, and the agent is the part that actually ships code. </figcaption>
+<figcaption>The model is the creature, the harness is what keeps it pointed somewhere useful and the agent is the part that actually ships code. </figcaption>
 </figure>
 
 <div class="cards" markdown="1">
@@ -20,10 +20,10 @@ I built most of [my homelab](/projects/homelab/) with an AI coding agent. It wri
 Knows Proxmox, ZFS, Linux and Docker better than I do on day one, and will confidently do the wrong thing if nothing stops it & it isn't asked to explain every step as it goes along.
 
 ### The harness: what I built
-The repo is its only access, with no SSH and nothing exposed on the network. Every change is a PR I approve from my phone or desktop. Written rules: no open ports, no secrets in Git, all commands I need to execute are explained, and destructive steps are written out for me to run after I check drive serials.
+The repo is its only access, with no SSH and nothing exposed on the network. Every change is a PR I approve from my phone or desktop. Written rules: no open ports, no secrets in Git, all commands I need to execute are explained and destructive steps are written out for me to run after I check drive serials.
 
 ### The agent: what ships
-Drafts each change on its own branch, updates the runbook, decision log and architecture page in the same PR, and the server applies it within five minutes of merge.
+Drafts each change on its own branch, updates the runbook, decision log and architecture page in the same PR and the server applies it within five minutes of merge.
 
 </div>
 
