@@ -55,7 +55,7 @@ Life has become so **busy** for me in the past little while: more scope at work,
 That being said, managing every new angle brings its own fun challenges. I have slowly found myself falling into older, bad habits while consistency in adopting new, good habits is becoming harder and harder to juggle amidst a growing list of mental to-dos.
 ## Framing the solution
 
-With a couple of days off around the holidays with not much going on, I sat down and thought about a systemized solution to the issue: *How might I use my existing routines & habits as a way to build a feedback-enforced system to help me adopt new habits (and shame me when I don't)?*
+With a couple of days off around the holidays with not much going on, I sat down and thought about a systemized solution to the issue: ***How might I** use my existing routines & habits as a way to build a feedback-enforced system to help me adopt new habits (and shame me when I don't)?*
 
 This started with running some "discovery" -- evaluating my own routines:
 - What's the first thing I do when I wake up? Check my phone.
