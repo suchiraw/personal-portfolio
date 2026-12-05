@@ -2,7 +2,7 @@
 title: Homelab Monitoring
 order: 4
 featured: false
-draft: true
+draft: false
 kicker: Monitoring Infrastructure
 status: Live
 status_note: Live | part of the Homelab
