@@ -31,6 +31,9 @@ facts:
     value: Uptime Kuma | Bash + cron | Discord webhooks
   - label: Timeline
     value: 1 Day
+gallery:
+  - image: img/monitoring.png
+    style: wide
 skills:
   - Uptime Kuma
   - Bash
@@ -69,7 +72,7 @@ Stopping the whole Docker container on purpose produced the expected alerts with
 
 ## How it works
 
-The Pi was supposed to run Uptime Kuma, until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, the job got split. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
+Ideally, the Pi was supposed to run Uptime Kuma, until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, the job got split. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
 
 The watchdog keeps a tiny bit of state per check: a failure counter and a "down" marker. It only alerts after two misses in a row, sends one message per outage instead of one every two minutes, and sends a single "back" message on recovery. The Discord webhook lives in a root-only file on the Pi, never in the repo.
 
