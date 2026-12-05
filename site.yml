@@ -16,7 +16,7 @@ links:
     url: https://github.com/suchiraw
   - label: LinkedIn
     url: https://www.linkedin.com/in/suchira-weerasooriya/
-skills_title: Skills & tools I'm learning
+skills_title: Skills I'm sharpening
 skills:
   - title: Building with AI
     items:
@@ -33,4 +33,5 @@ skills:
       - Proxmox | LXC | Docker
       - ZFS | Tailscale
       - GitOps | Ollama
+      - Jellyfin | *arr stack
 base_url: /personal-portfolio
