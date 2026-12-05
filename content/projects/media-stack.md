@@ -44,7 +44,7 @@ leaf_flip: false
 
 Before the move, our media lived on two NTFS drives in a Windows box running Plex, with folder names straight out of whatever vhs/dvd/blue-ray original that they were digitized from: movies and shows mixed together, duplicates across both drives. Quality was all over the place, with a lot of subtitled media & that metadata sat totally unmanaged.
 
-I wanted something more streamlined, that didn't involve me hand renaming dozens of files and personally using trial/error for hunting down working subtitles for the entire library.
+I wanted something more streamlined, that didn't involve me hand renaming dozens of files and personal trial/error methods to hunt down working subtitles for the entire library.
 
 *"2TB+ of pretty good media sitting unused because the polish isn't there, **How might I** automate the polish, without spending hours at the keyboard doing the work myself?"*
 
