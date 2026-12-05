@@ -63,7 +63,7 @@ This started with running some "discovery" -- evaluating my own routines:
 - What never leaves my side, ever? My phone.
 - Where do the data, logs and feedback on actions taken show up for the stuff I'm trying to track? If I'm lucky, a specific app like Garmin, else nowhere.
 
-From there, I knew that solving for the JTBD (Job to Be Done, for you non-product folks) absolutely had to do 3 things:
+From there, I knew that solving for the JTBD (Job to be Done, for you non-product folks) absolutely had to do 3 things:
 - Use my phone as the surface for inputs and outputs
 - Consolidate scheduling, tracking & notifying in one place
 - Make feedback easy to find, and easy to action
