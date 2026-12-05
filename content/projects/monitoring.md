@@ -3,7 +3,7 @@ title: Homelab Monitoring
 order: 4
 featured: false
 draft: false
-kicker: "Monitoring "
+kicker: Monitoring
 status: Live
 status_note: Live | part of the Homelab
 notes:
@@ -20,7 +20,7 @@ intro: >-
 tags:
   - Uptime Kuma
   - Raspberry Pi
-  - Discord Webhook
+  - Discord webhooks
 thumbnail: img/monitoring.png
 facts:
   - label: Project Type
@@ -32,7 +32,8 @@ facts:
   - label: Timeline
     value: 1 Day
 gallery:
-  - image: img/monitoring.png
+  - caption: Uptime Kuma dashboard
+    image: img/monitoring.png
     style: wide
 skills:
   - Uptime Kuma
@@ -47,7 +48,6 @@ leaf_flip: true
 ---
 ## The problem
 
-
 The homelab went from "thing I tinker with" to "thing the household uses" the day the media stack became part of our evenings. That changes the question from *does it work?* to ***how might I** find out when it doesn't?*
 
 The obvious answer, a monitoring app on the server, has a blind spot: if the server loses power or the container crashes, the monitor goes down with it and says nothing. I wanted alerts that still arrive when the thing being watched is completely gone.
@@ -57,10 +57,10 @@ The obvious answer, a monitoring app on the server, has a blind spot: if the ser
 <div class="cards" markdown="1">
 
 ### App checks on the server
-Uptime Kuma runs as one more Docker stack and checks every service each minute: Jellyfin, the media apps, subtitles, local AI and Proxmox itself.
+Uptime Kuma runs as one more Docker stack and checks every service each minute: Jellyfin, the media apps, the subtitle app, Pi-hole, local AI and Proxmox itself.
 
 ### A watchdog on separate hardware
-A ~40-line Bash script on a Raspberry Pi Zero W runs every two minutes and checks the three things the server can't report about itself: the host, the Docker container, and Uptime Kuma.
+A ~40-line Bash script on a Raspberry Pi Zero W runs every two minutes and checks the three things the server can't report about itself: the host, the Docker container and Uptime Kuma.
 
 ### Alerts where I already look
 Both post to a private Discord channel through webhooks: 🚨 when something goes down, ✅ when it recovers. No extra app on my phone.
@@ -72,9 +72,9 @@ Stopping the whole Docker container on purpose produced the expected alerts with
 
 ## How it works
 
-Ideally, the Pi was supposed to run Uptime Kuma, until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, the job got split. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
+The Pi was supposed to run Uptime Kuma until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, the job got split. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
 
-The watchdog keeps a tiny bit of state per check: a failure counter and a "down" marker. It only alerts after two misses in a row, sends one message per outage instead of one every two minutes, and sends a single "back" message on recovery. The Discord webhook lives in a root-only file on the Pi, never in the repo.
+The watchdog keeps a tiny bit of state per check: a failure counter and a "down" marker. It only alerts after two misses in a row, sends one message per outage instead of one every two minutes and sends a single "back" message on recovery. The Discord webhook lives in a root-only file on the Pi, never in the repo.
 
 ## Lessons learned
 

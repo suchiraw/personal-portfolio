@@ -13,21 +13,21 @@ summary: >-
 intro: >-
   Two drives of media from my old Windows server, turned into a self-running
   library. Anyone in the house can fire up a movie or show from their device,
-  and the stack handles the rest, organization to subtitles, with the GPU
+  and the stack handles the rest, from organization to subtitles, with the GPU
   transcoding for whatever screen it ends up on.
 tags:
   - Jellyfin
   - Docker
-  - Bazarr / Sonarr / Radarr
+  - Sonarr / Radarr / Bazarr
 facts:
   - label: Project Type
     value: Self-hosted media service
   - label: Runs on
     value: Homelab (Proxmox LXC + Docker)
   - label: Stack
-    value: "Jellyfin | *arr "
+    value: "Jellyfin | *arr"
   - label: Timeline
-    value: 3 days
+    value: 3 Days
 gallery:
   - caption: Rowan Atkinson as Edmund Blackadder - quite the classic
     image: img/media stack.png
@@ -46,23 +46,23 @@ leaf_flip: false
 ---
 ## The problem
 
-Before the move, our media lived on two NTFS drives in a Windows box running Plex, with folder names straight out of whatever vhs/dvd/blue-ray original that they were digitized from: movies and shows mixed together, duplicates across both drives. Quality was all over the place, with a lot of subtitled media & that metadata sat totally unmanaged.
+Before the move, our media lived on two NTFS drives in a Windows box running Plex, with folder names straight out of whatever VHS/DVD/Blu-ray original that they were digitized from: movies and shows mixed together, duplicates across both drives. Quality was all over the place, with a lot of the media lacking subtitles & the metadata sitting totally unmanaged.
 
-I wanted something more streamlined, that didn't involve me hand renaming dozens of files and personal trial/error methods to hunt down working subtitles for the entire library.
+I wanted something more streamlined that didn't involve me hand-renaming dozens of files and personal trial-and-error methods to hunt down working subtitles for the entire library.
 
-*"2TB+ of pretty good media sitting unused because the polish isn't there, **How might I** automate the polish, without spending hours at the keyboard doing the work myself?"*
+<em>"2 TB+ of pretty good media sitting unused because the polish isn't there. <strong>How might I</strong> automate the polish without spending hours at the keyboard doing the work myself?"</em>
 
 ## What we built
 
 <div class="cards" markdown="1">
 
 ### Organize the chaos
-Sonarr (shows) and Radarr (movies) manage the library, its categorizations & organization. They are then handed off to Bazarr to add proper subtitles, finally, Jellyfin plays it on any screen in the house or Tailscale network.
+Sonarr (shows) and Radarr (movies) manage the library's categorization & organization. Files are then handed off to Bazarr for proper subtitles; finally, Jellyfin plays them on any screen in the house or on the Tailscale network.
 
 ### GPU transcoding
 Jellyfin uses the GTX 1070's NVENC to convert video on the fly for phones, TVs and remote streaming, shared into the container rather than passed through to a VM.
 
-### Out the gate - a library that sorted itself
+### Out of the gate - a library that sorted itself
 A small plan → review → apply script sorted ~2 TB of legacy folders into movies and TV before any of the apps saw them. Then Sonarr and Radarr took over the cleaned-up library.
 
 </div>
@@ -75,7 +75,7 @@ Phones reach Jellyfin over Tailscale with real HTTPS certificates. Nothing is ex
 
 ## Lessons learned
 
-1. **"Supported" isn't the same as "works".** The LG TV's Jellyfin app claimed it could play Opus audio, which most of the shows uses, and then garbled it. Instead of transcoding every episode, a one-off script added an AAC copy of each Opus/FLAC track and kept the originals.
+1. **"Supported" isn't the same as "works".** The LG TV's Jellyfin app claimed it could play Opus audio, which most of the shows use, and then garbled it. Instead of transcoding every episode, a one-off script added an AAC copy of each Opus/FLAC track and kept the originals.
 2. **Ask a GPU for only what you need.** Requesting "all" NVIDIA capabilities quietly included the display stack, which needs a device a headless server doesn't have. `compute,video,utility` was enough for transcoding.
 3. **Error messages are usually honest.** Every app hiccup (a timeout, a stale server list, a 403 from anywhere) was spelled out in the container logs. Reading them line by line beat guessing every time.
 4. **Make the first run safe.** The library sorter only wrote a plan file until I'd reviewed it, and a ZFS snapshot from that morning was the undo button. Moving 2+ TB felt low-stakes because of that.
