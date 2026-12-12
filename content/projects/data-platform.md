@@ -10,12 +10,12 @@ notes:
   - Config repo is private
 summary: >-
   A small, private data stack for household finances: tables defined as code,
-  a spreadsheet uploader that masks and dedupes, and a local AI model that
+  a spreadsheet uploader that masks and dedupes and a local AI model that
   answers questions about the data without it ever leaving the house.
 intro: >-
   Bank and card exports are messy, overlapping and sensitive, so they mostly sat
   in a downloads folder. I wanted them in one place I own, queryable with real
-  SQL, and askable in plain English, without handing my finances to a cloud
+  SQL and askable in plain English, without handing my finances to a cloud
   service. It runs on the homelab, and every schema change ships through a pull
   request.
 tags:
@@ -58,7 +58,7 @@ Every bank and card hands you a CSV or a spreadsheet, each shaped a little diffe
 Every table is a plain `CREATE TABLE` file in the repo. A schema tool compares the files to the live database and applies the difference on merge. Deleting a line can't delete data: drops are blocked unless I explicitly allow them.
 
 ### A spreadsheet uploader
-Drop in an Excel or CSV file, pick a table, and it matches the headers, checks every value against the column types and lists problem cells by spreadsheet row. Each file loads in one go or not at all.
+Drop in an Excel or CSV file and pick a table: it matches the headers, checks every value against the column types and lists problem cells by spreadsheet row. Each file loads in one go or not at all.
 
 ### Masking before anything lands
 Card numbers, account numbers and email addresses in text columns are redacted to `****1234` / `[email]` before a row ever reaches the database.
@@ -77,7 +77,7 @@ Postgres runs as one more Docker stack, with a read-only user for anything that 
 
 The tricky part was duplicates without IDs. The uploader builds a key from the columns that identify a row: dates written one way, amounts to the cent, descriptions with case and spacing ignored. Then it adds an occurrence number, so two identical coffees on the same day both load, while the same two coffees in next month's overlapping export get skipped. Tables that do have an ID (invoice numbers, order numbers) can just use it as-is.
 
-The AI side is deliberately boring about safety. The model connects as a user that can only read, every query runs in a read-only transaction with a time limit and a row cap, and a token keeps other devices on the network out. A wrong query can give a wrong answer, but it can't change a thing.
+The AI side is deliberately boring about safety. The model connects as a user that can only read, every query runs in a read-only transaction with a time limit and a row cap and a token keeps other devices on the network out. A wrong query can give a wrong answer, but it can't change a thing.
 
 ## Lessons learned
 
