@@ -47,7 +47,7 @@ leaf_flip: false
 ---
 ## The problem
 
-I like to analyze my spending habits every once in a while. Check-in on lifestyle creep, those big purchases and the monthly cash-in, cash out type stuff. Historically, this exercise has involved a lot of downloading .csv files from bank portals and some tinkering in excel to get my answers -- most often accomplished by repeating the same tasks every few months.
+I like to analyze my spending habits every once in a while. Check-in on lifestyle creep, those big purchases and the monthly cash-in, cash-out type stuff. Historically, this exercise has involved a lot of downloading .csv files from bank portals and some tinkering in excel to get my answers -- most often accomplished by repeating the same tasks every few months.
 
 *"The same manual process I have been running for half a decade? **How might I** find ways to streamlight, automate and analyze using modern day techniques that get me to better, deeper answers, much faster than before? "*
 
