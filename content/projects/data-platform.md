@@ -32,6 +32,10 @@ facts:
     value: Postgres | Atlas | Streamlit | MCP + Ollama
   - label: Timeline
     value: 3 days
+gallery:
+  - caption: Money bot in action
+    image: img/Gemini_Generated_Image_3raohc3raohc3rao.jpeg
+    style: wide
 skills:
   - PostgreSQL
   - Schema as code (Atlas)
