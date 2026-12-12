@@ -1,5 +1,5 @@
 ---
-title: Personal Finance Bot & Personal Data Platform
+title: Finances Bot & Data Platform
 order: 5
 featured: false
 draft: false
