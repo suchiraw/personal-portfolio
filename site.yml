@@ -36,4 +36,11 @@ skills:
       - Jellyfin | *arr stack
       - "Uptime Kuma | Raspberry Pi Watchdog "
       - Discord Webhook
+  - title: Personal Data Stack
+    items:
+      - Postgres | DBeaver
+      - Atlas
+      - Streamlit
+      - MCP Tool Server
+      - Python (pandas | psycopg)
 base_url: /personal-portfolio
