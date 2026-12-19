@@ -33,7 +33,8 @@ facts:
     value: Homelab
 gallery:
   - caption: Knowledge Graph Visualized
-    image: img/9da4cf8f-97d0-4c17-a55f-7079d1c489a3.png
+    image: img/knowledge-graph-poster.jpg
+    video: img/knowledge-graph.mp4
     style: wide
 skills:
   - Obsidian
