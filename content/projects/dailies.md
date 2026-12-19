@@ -1,6 +1,6 @@
 ---
 title: Dailies
-order: 1
+order: 2
 featured: false
 draft: false
 kicker: Android app
