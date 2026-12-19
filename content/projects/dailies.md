@@ -1,7 +1,7 @@
 ---
 title: Dailies
 order: 1
-featured: true
+featured: false
 draft: false
 kicker: Android app
 status: Live
