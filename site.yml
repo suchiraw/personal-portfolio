@@ -43,4 +43,10 @@ skills:
       - Streamlit
       - MCP Tool Server
       - Python (pandas | psycopg)
+  - title: Personal Knowledge Stack
+    items:
+      - Obsidian
+      - Syncthing
+      - Gemini CLU
+      - Python (pandoc)
 base_url: /personal-portfolio
