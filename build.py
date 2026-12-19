@@ -4,6 +4,7 @@
     BASE_URL= python build.py       # base path "" (for previewing locally)
     python -m http.server -d _site  # then open http://localhost:8000
 """
+import hashlib
 import os
 import re
 import shutil
@@ -174,7 +175,9 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"),
                       autoescape=select_autoescape(["html"]))
     env.filters["md"] = lambda text: Markup(markdown.markdown(str(text or "")))
-    ctx = dict(site=site, base=base, projects=projects, posts=posts)
+    # Cache-buster: the stylesheet URL changes whenever its contents do, so browsers never pair new pages with old CSS.
+    css_version = hashlib.sha1((ROOT / "static/css/site.css").read_bytes()).hexdigest()[:8]
+    ctx = dict(site=site, base=base, projects=projects, posts=posts, css_version=css_version)
 
     if OUT.exists():
         shutil.rmtree(OUT)
