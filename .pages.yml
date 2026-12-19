@@ -52,6 +52,7 @@ content:
         fields:
           - { name: caption, type: string }
           - { name: image, type: image }
+          - { name: video, label: "Video (optional .mp4: plays silently on a loop; the image above is its still frame)", type: file }
           - name: style
             label: Frame
             type: select

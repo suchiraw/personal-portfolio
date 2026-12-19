@@ -33,5 +33,10 @@
     {% block content %}{% endblock %}
   </div>
 </div>
+<script>
+  // Respect "reduce motion": looping clips stay paused, with controls to play them.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+    document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+</script>
 </body>
 </html>
