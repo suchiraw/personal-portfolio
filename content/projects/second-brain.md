@@ -3,7 +3,7 @@ title: AI Second Brain
 order: 6
 featured: false
 draft: false
-kicker: Knowledge & Context
+kicker: Knowledge Base
 status: In progress
 status_note: In progress | part of the Homelab
 summary: >-
