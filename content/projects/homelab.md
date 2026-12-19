@@ -95,6 +95,8 @@ The homelab is the platform; these are the projects living on it so far.
 
 <a class="callout" href="/projects/data-platform/"><span class="label">Project</span><strong>Finances Bot & Data Platform</strong><span>Tables as code, masked uploads and a local model that answers money questions →</span></a>
 
+<a class="callout" href="/projects/second-brain/"><span class="label">Project</span><strong>AI Second Brain</strong><span>An Obsidian wiki that an AI agent keeps organized, built on Andrej Karpathy's LLM Wiki pattern →</span></a>
+
 ## How it works
 
 Proxmox runs on the box. Docker lives in one unprivileged LXC container with the GTX 1070 shared into it, so the CPU without integrated graphics keeps a working host console and no single-GPU passthrough is needed. Each service is a Docker Compose stack in its own folder.
