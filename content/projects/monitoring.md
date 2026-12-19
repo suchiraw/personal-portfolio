@@ -3,6 +3,7 @@ title: Homelab Monitoring
 order: 4
 featured: false
 draft: false
+date: 2026-12-05
 kicker: "Monitoring "
 status: Live
 status_note: Live | part of the Homelab

@@ -19,6 +19,7 @@ content:
       - { name: order, label: Order on home page, type: number, description: "1 shows first" }
       - { name: featured, label: Featured (big card on home page), type: boolean }
       - { name: draft, label: Draft (hide from site), type: boolean }
+      - { name: date, label: Published, type: date, description: "Shown on the card and the project page. Set it when you untick Draft." }
       - { name: kicker, label: Category, type: string, description: "e.g. Android app, Infrastructure" }
       - name: status
         label: Status

@@ -3,6 +3,7 @@ title: AI Second Brain
 order: 6
 featured: false
 draft: false
+date: 2026-12-19
 kicker: Knowledge Base
 status: In progress
 status_note: In progress | part of the Homelab

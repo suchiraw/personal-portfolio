@@ -122,7 +122,10 @@ def load_projects():
             pos = ids.index("lessons-learned") if "lessons-learned" in ids else len(toc)
             toc.insert(pos, ("skills-used", "Skills used"))
         hero = ROOT / "content/projects" / f"{slug}.hero.html"
+        date = meta.get("date")
         meta.update(slug=slug, html=html, toc=toc,
+                    date_label=f"{date:%B} {date.day}, {date.year}" if hasattr(date, "strftime") else (date or ""),
+                    date_short=f"{date:%b} {date.day}, {date.year}" if hasattr(date, "strftime") else (date or ""),
                     hero_html=hero.read_text(encoding="utf-8") if hero.exists() else "",
                     status_class=STATUS_CLASSES.get(str(meta.get("status", "")).lower(), "planned"))
         projects.append(meta)
