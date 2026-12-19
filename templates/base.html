@@ -34,6 +34,13 @@
   </div>
 </div>
 <script>
+  // Play/pause buttons on cards with a clip. The button sits inside the card, so stop it opening the page.
+  document.querySelectorAll(".card-play").forEach(btn => btn.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const v = btn.parentElement.querySelector("video"), name = btn.getAttribute("aria-label").replace(/^(Play|Pause)/, "");
+    if (v.paused) { v.play(); btn.classList.add("is-playing"); btn.setAttribute("aria-label", "Pause" + name); }
+    else { v.pause(); btn.classList.remove("is-playing"); btn.setAttribute("aria-label", "Play" + name); }
+  }));
   // Respect "reduce motion": looping clips stay paused, with controls to play them.
   if (matchMedia("(prefers-reduced-motion: reduce)").matches)
     document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });

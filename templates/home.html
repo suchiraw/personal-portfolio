@@ -62,9 +62,21 @@
           {% else %}{% set _ = rest.append(p) %}{% endif %}
         {% endfor %}
         {% for p in rest %}
+          {% set vid = (p.gallery or []) | selectattr("video") | first %}
+          {% if vid %}
+          {# A card with a clip: the link covers the card, and the play button sits above it. #}
+          <div class="project-card project-card--thumb project-card--linked">
+            <a class="card-link" href="{{ base }}/projects/{{ p.slug }}/" aria-label="{{ p.title }}"></a>
+            <div class="card-thumb card-thumb--video">
+              <video src="{{ base }}/{{ vid.video | urlencode }}"{% if vid.image %} poster="{{ base }}/{{ vid.image | urlencode }}"{% endif %} muted loop playsinline preload="none"></video>
+              <button class="card-play" type="button" aria-label="Play the {{ p.title }} animation"><span></span></button>
+            </div>
+          {% else %}
           <a class="project-card project-card--thumb" href="{{ base }}/projects/{{ p.slug }}/">
+          {% endif %}
             {% set thumb = p.thumbnail or ((p.gallery or []) | selectattr("image") | map(attribute="image") | first) %}
-            {% if thumb %}<div class="card-thumb"><img src="{{ base }}/{{ thumb | urlencode }}" alt="" loading="lazy"></div>
+            {% if vid %}
+            {% elif thumb %}<div class="card-thumb"><img src="{{ base }}/{{ thumb | urlencode }}" alt="" loading="lazy"></div>
             {% else %}<div class="card-thumb card-thumb--empty"><img src="{{ base }}/img/leaf-{{ p.leaf or 'c' }}.svg" alt=""></div>{% endif %}
             <div class="card-top">
               <span class="label">{{ p.number }} | {{ p.kicker }}</span>
@@ -76,7 +88,7 @@
               <ul class="tags">{% for t in p.tags or [] %}<li>{{ t }}</li>{% endfor %}</ul>
               {% if p.date_short %}<p class="label card-date">Published {{ p.date_short }}</p>{% endif %}
             </div>
-          </a>
+          {% if vid %}</div>{% else %}</a>{% endif %}
         {% endfor %}
         {% if rest|length is odd %}
           <div class="project-card project-card--soon">

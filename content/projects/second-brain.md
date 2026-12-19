@@ -17,7 +17,6 @@ intro: >-
   agent on my homelab now reads each thing I save and folds it into an Obsidian
   wiki about my life (people, projects, areas and ideas), linked and kept
   current. I read it on my phone; the agent does the filing.
-thumbnail: img/9da4cf8f-97d0-4c17-a55f-7079d1c489a3.png
 tags:
   - Obsidian
   - Gemini CLI
