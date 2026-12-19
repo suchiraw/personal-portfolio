@@ -100,7 +100,7 @@ One of my future goals with beefing up the basement compute stack will be to tak
 
 ## Lessons learned
 
-1. **Test the idea before committing big dollars.** I don't love the idea of using a cloud API based agent as my wiki's librarian, but I knew the local AI hardware that I have in place today isn't able to do the job. I opted to test the concept using a cheaper path over a buy-to-build strategy. Now, if the wiki works and provides me value over time, I can easier justify the upgrade to more powerful local AI hardware
+1. **Test the idea before committing big dollars.** I don't love the idea of using a cloud API based agent as my wiki's librarian, but I knew the local AI hardware that I have in place today isn't able to do the job. I opted to test the concept using a cheaper path over a buy-to-build strategy. Now, if the wiki works and provides me value over time, I can easier justify the upgrade to more powerful local AI hardware.
 2. **Put the rules in the setup, not just the prompt.** "Never edit a source" is an instruction. A read-only mount is a guarantee. Same lesson as my data platform, different tool.
 3. **Supervise before you automate.** Reviewing the agent's plan on the first ingests is where the conventions got tuned. Automation comes after it earns trust.
 4. **Make undo cheap, then let it work.** One commit per session meant I could let the agent write freely across many pages and still back out a bad run in one command.
