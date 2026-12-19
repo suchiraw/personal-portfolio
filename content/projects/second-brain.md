@@ -6,8 +6,6 @@ draft: false
 kicker: Knowledge & Context
 status: In progress
 status_note: In progress | part of the Homelab
-notes:
-  - Pattern by Andrej Karpathy
 summary: >-
   A personal wiki that maintains itself. I drop in notes, articles and
   documents, and an AI agent on the homelab files each one into linked Obsidian
@@ -28,8 +26,6 @@ links:
 facts:
   - label: Project Type
     value: Personal knowledge base
-  - label: Pattern
-    value: Andrej Karpathy's LLM Wiki
   - label: Stack
     value: Obsidian | Syncthing | Gemini CLI | Git
   - label: Runs on
