@@ -6,7 +6,7 @@
 {% endblock %}
 {% block content %}
     <header class="project-hero">
-      <p class="kicker">Project {{ project.number }} | {{ project.kicker }}</p>
+      <p class="kicker">Project {{ project.number }} | {{ project.kicker }}{% if project.date_label %} | {{ project.date_label }}{% endif %}</p>
       <h1 class="gradient-text">{{ project.title }}</h1>
       <div class="lede">{{ (project.intro or project.summary) | md }}</div>
       <div class="actions">

@@ -3,6 +3,7 @@ title: Home Media Stack
 order: 3
 featured: false
 draft: false
+date: 2026-12-05
 kicker: Self-hosted apps
 status: Live
 status_note: Live | part of the Homelab

@@ -3,6 +3,7 @@ title: Dailies
 order: 2
 featured: false
 draft: false
+date: 2026-12-05
 kicker: Android app
 status: Live
 summary: >-

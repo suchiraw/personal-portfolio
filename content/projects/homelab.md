@@ -3,6 +3,7 @@ title: Homelab
 order: 1
 featured: true
 draft: false
+date: 2026-12-05
 kicker: Infrastructure
 status: In progress
 status_note: In progress | 3 of 7 milestones done, 2 underway

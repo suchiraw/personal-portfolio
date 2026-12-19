@@ -56,6 +56,7 @@
               </div>
               <p>{{ p.summary }}</p>
               <ul class="tags">{% for t in p.tags or [] %}<li>{{ t }}</li>{% endfor %}</ul>
+              {% if p.date_short %}<p class="label card-date">Published {{ p.date_short }}</p>{% endif %}
             </div>
           </a>
           {% else %}{% set _ = rest.append(p) %}{% endif %}
@@ -73,6 +74,7 @@
               <h3>{{ p.title }}</h3>
               <p>{{ p.summary }}</p>
               <ul class="tags">{% for t in p.tags or [] %}<li>{{ t }}</li>{% endfor %}</ul>
+              {% if p.date_short %}<p class="label card-date">Published {{ p.date_short }}</p>{% endif %}
             </div>
           </a>
         {% endfor %}

@@ -3,6 +3,7 @@ title: Finances Bot & Data Platform
 order: 5
 featured: false
 draft: false
+date: 2026-12-11
 kicker: Data
 status: In progress
 status_note: In progress | part of the Homelab
