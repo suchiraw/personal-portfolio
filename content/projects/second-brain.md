@@ -2,15 +2,12 @@
 title: AI Second Brain
 order: 6
 featured: false
-draft: true
-kicker: Knowledge
+draft: false
+kicker: Knowledge & Context
 status: In progress
 status_note: In progress | part of the Homelab
 notes:
   - Pattern by Andrej Karpathy
-links:
-  - label: Karpathy's LLM Wiki pattern ↗
-    url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 summary: >-
   A personal wiki that maintains itself. I drop in notes, articles and
   documents, and an AI agent on the homelab files each one into linked Obsidian
@@ -25,6 +22,9 @@ tags:
   - Obsidian
   - Gemini CLI
   - Syncthing
+links:
+  - label: Karpathy's LLM Wiki pattern ↗
+    url: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 facts:
   - label: Project Type
     value: Personal knowledge base
@@ -34,6 +34,10 @@ facts:
     value: Obsidian | Syncthing | Gemini CLI | Git
   - label: Runs on
     value: Homelab
+gallery:
+  - caption: Knowledge Graph Visualized
+    image: img/9da4cf8f-97d0-4c17-a55f-7079d1c489a3.png
+    style: wide
 skills:
   - Obsidian
   - Syncthing
@@ -41,19 +45,16 @@ skills:
   - Agent instructions (AGENTS.md)
   - Prompt design
   - Docker
-  - Git
-  - Bash
   - Pandoc
   - Knowledge management
-  - AI-assisted development
 leaf: b
 leaf_flip: true
 ---
 ## The problem
 
-I save things constantly. Articles I mean to come back to, notes on ideas, docs for the homelab, life admin. They land in a folder and never talk to each other, so the useful part (how this connects to that, what I already decided, what's still open) lives only in my head. And every time I asked an AI to help me think something through, I started by re-explaining my life from scratch.
+I save things constantly. Articles I mean to come back to, notes on ideas, docs for the homelab, life admin. They land in different folders, or a mess of a google drive and never talk to each other, so the useful part (how this connects to that, what I already decided, what's still open) lives only in my head. And every time I asked an AI to help me think something through, I started by re-explaining my life from scratch.
 
-*"**How might I** turn everything I save into something that organizes itself, so the answer to 'what did I decide about that?' is already written down?"*
+*"**How might I** turn everything I save into something that organizes itself, so the answer to 'what was my take about that?' is already written down, organized and available to my AI agents? Oh, I'm also not interested in writing everything down myself -- so my agents will need to do some heavy lifting there too"*
 
 ## Credit where it's due
 
@@ -64,7 +65,7 @@ The core idea here is **Andrej Karpathy's**. He shared it as an "idea file" for 
 - **Three jobs.** *Ingest* a source, *query* the wiki (and file good answers back into it) and *lint* it for contradictions, stale claims and orphan pages. An index and an append-only log keep it navigable.
 - **The insight that sold me.** People abandon wikis because the upkeep outgrows the value. For an LLM, the upkeep is close to free. His framing: Obsidian is the IDE, the LLM is the programmer and the wiki is the codebase.
 
-My part was fitting the pattern to my homelab and my life: where it runs, which agent maintains it, how it syncs and how much I let it do on its own.
+My part was fitting the pattern to my homelab and my life: where it runs, which agent maintains it, how it syncs, how my thoughts become notes to ingest and how much I let it do on its own.
 
 ## What we built
 
@@ -92,16 +93,20 @@ The rules live in an `AGENTS.md` file at the top of the vault: page types, namin
 
 I'd love this to be fully local, but keeping a dozen linked pages consistent for every source is beyond the small models an 8 GB GPU can run today. The local model still gets a job: reading the finished wiki is much easier than maintaining it.
 
+One of my future goals with beefing up the basement compute stack will be to take the Gemini API out of the loop entirely, its place taken by a more powerful local model 
+
 ## What's next
 
+- **Shared context for all of my agents:** Gemini, Hermes & Claude will all greatly benefit from one centralized repository of context to pull from rather than disparate local sources. As the wiki builds over time, I should see much more consistency in each agent's execution over their domains & assigned jobs.
 - **Ask it from my phone:** give the local AI read-only tools over the wiki, the same way it already answers questions about my finances.
 - **Automatic ingest:** once supervised runs feel right, new sources get picked up on a timer, with a summary of every change in Discord.
 - **Thinking out loud in the car:** an Android Auto app records 5 to 15 minutes of talking, and the transcript becomes one more source.
 
 ## Lessons learned
 
-1. **Put the rules in the setup, not just the prompt.** "Never edit a source" is an instruction. A read-only mount is a guarantee. Same lesson as my data platform, different tool.
-2. **Supervise before you automate.** Reviewing the agent's plan on the first ingests is where the conventions got tuned. Automation comes after it earns trust.
-3. **Make undo cheap, then let it work.** One commit per session meant I could let the agent write freely across many pages and still back out a bad run in one command.
-4. **Formats are a real constraint.** My first sources were Word documents, which the agent can't read. A conversion step fixed it without ever touching the originals.
-5. **Read every option in the sync setup.** A folder accidentally created as "Receive Encrypted" quietly rejected every file, and that type can't be changed afterwards. Removing it and adding it back fixed it; the files stay put.
+1. **Test the idea before committing big dollars.** I don't love the idea of using a cloud API based agent as my wiki's librarian, but I knew the local AI hardware that I have in place today isn't able to do the job. I opted to test the concept using a cheaper path over a buy-to-build strategy. Now, if the wiki works and provides me value over time, I can easier justify the upgrade to more powerful local AI hardware
+2. **Put the rules in the setup, not just the prompt.** "Never edit a source" is an instruction. A read-only mount is a guarantee. Same lesson as my data platform, different tool.
+3. **Supervise before you automate.** Reviewing the agent's plan on the first ingests is where the conventions got tuned. Automation comes after it earns trust.
+4. **Make undo cheap, then let it work.** One commit per session meant I could let the agent write freely across many pages and still back out a bad run in one command.
+5. **Formats are a real constraint.** My first sources were Word documents, which the agent can't read. A conversion step fixed it without ever touching the originals.
+6. **Read every option in the sync setup.** A folder accidentally created as "Receive Encrypted" quietly rejected every file, and that type can't be changed afterwards. Removing it and adding it back fixed it; the files stay put.
