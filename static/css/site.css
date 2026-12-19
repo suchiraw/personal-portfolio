@@ -118,6 +118,12 @@ h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.02em; margin: 0; }
 .mini-phone { width: 150px; height: 220px; border-radius: 22px 22px 0 0; background: var(--bg); border: 1px solid var(--rim); border-bottom: none;
   display: flex; align-items: center; justify-content: center; color: var(--faint); font: 12px var(--mono); object-fit: cover; object-position: top; }
 .mini-phone + .mini-phone { height: 190px; }
+/* Featured card with a wide screenshot (e.g. a diagram): a browser-like frame rising from the panel */
+.card-panel--wide { height: 320px; padding: 32px 32px 0; }
+.card-wide { display: block; width: 100%; max-width: 900px; height: 100%; object-fit: cover; object-position: top center;
+  border-radius: 14px 14px 0 0; border: 1px solid var(--rim); border-bottom: none; box-shadow: 0 0 40px rgba(62,224,122,0.12); transition: transform .3s; }
+.project-card:hover .card-wide { transform: translateY(-4px); }
+@media (max-width: 600px) { .card-panel--wide { height: 200px; padding: 16px 16px 0; } }
 .tags, .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; font: 12px var(--mono); color: var(--muted); }
 
