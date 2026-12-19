@@ -36,12 +36,19 @@
         {% for p in projects %}
           {% if p.featured %}
           <a class="project-card project-card--featured" href="{{ base }}/projects/{{ p.slug }}/">
+            {% set wide = (p.gallery or []) | selectattr("style", "equalto", "wide") | selectattr("image") | list %}
+            {% if wide %}
+            <div class="card-panel card-panel--wide">
+              <img class="card-wide" src="{{ base }}/{{ wide[0].image | urlencode }}" alt="">
+            </div>
+            {% else %}
             <div class="card-panel">
               {% for shot in (p.gallery or [])[:2] %}
                 {% if shot.image %}<img class="mini-phone" src="{{ base }}/{{ shot.image }}" alt="">
                 {% else %}<div class="mini-phone">{{ shot.caption }}</div>{% endif %}
               {% endfor %}
             </div>
+            {% endif %}
             <div class="card-body">
               <div class="card-top">
                 <h3>{{ p.title }}</h3>
