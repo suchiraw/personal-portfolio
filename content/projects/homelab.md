@@ -1,6 +1,6 @@
 ---
 title: Homelab
-order: 2
+order: 1
 featured: true
 draft: false
 kicker: Infrastructure
