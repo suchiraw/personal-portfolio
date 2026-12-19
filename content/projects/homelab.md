@@ -1,7 +1,7 @@
 ---
 title: Homelab
 order: 2
-featured: false
+featured: true
 draft: false
 kicker: Infrastructure
 status: In progress
