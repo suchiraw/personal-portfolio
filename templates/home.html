@@ -69,7 +69,7 @@
             <a class="card-link" href="{{ base }}/projects/{{ p.slug }}/" aria-label="{{ p.title }}"></a>
             <div class="card-thumb card-thumb--video">
               <video src="{{ base }}/{{ vid.video | urlencode }}"{% if vid.image %} poster="{{ base }}/{{ vid.image | urlencode }}"{% endif %} muted loop playsinline preload="none"></video>
-              <button class="card-play" type="button" aria-label="Play the {{ p.title }} animation"><span></span></button>
+              <button class="clip-play" type="button" aria-label="Play the {{ p.title }} animation"><span></span></button>
             </div>
           {% else %}
           <a class="project-card project-card--thumb" href="{{ base }}/projects/{{ p.slug }}/">

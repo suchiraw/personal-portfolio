@@ -31,7 +31,7 @@
     {% if project.gallery %}
     <div class="gallery">
       {% for shot in project.gallery %}
-        {% if shot.video %}<figure class="shot shot--wide shot--video"><div class="screen"><video src="{{ base }}/{{ shot.video | urlencode }}"{% if shot.image %} poster="{{ base }}/{{ shot.image | urlencode }}"{% endif %} autoplay muted loop playsinline preload="metadata" aria-label="{{ project.title }}: {{ shot.caption }}"></video></div><figcaption>{{ shot.caption }}</figcaption></figure>
+        {% if shot.video %}<figure class="shot shot--wide shot--video"><div class="screen screen--video"><video src="{{ base }}/{{ shot.video | urlencode }}"{% if shot.image %} poster="{{ base }}/{{ shot.image | urlencode }}"{% endif %} muted playsinline preload="metadata" aria-label="{{ project.title }}: {{ shot.caption }}"></video><button class="clip-play" type="button" aria-label="Play: {{ shot.caption }}"><span></span></button></div><figcaption>{{ shot.caption }}</figcaption></figure>
         {% elif shot.image and shot.style == "wide" %}<figure class="shot shot--wide"><a class="screen" href="{{ base }}/{{ shot.image | urlencode }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ shot.image | urlencode }}" alt="{{ project.title }}: {{ shot.caption }}" loading="lazy"></a><figcaption>{{ shot.caption }}</figcaption></figure>
         {% elif shot.image %}<figure class="shot"><a class="phone" href="{{ base }}/{{ shot.image | urlencode }}" target="_blank" rel="noopener"><img src="{{ base }}/{{ shot.image | urlencode }}" alt="{{ project.title }}: {{ shot.caption }} screen" loading="lazy"></a><figcaption>{{ shot.caption }}</figcaption></figure>
         {% else %}<figure class="shot"><div class="phone phone--empty">{{ shot.caption }}</div></figure>{% endif %}
