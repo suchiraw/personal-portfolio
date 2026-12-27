@@ -8,7 +8,7 @@ thumbnail: img/Gemini_Generated_Image_7101b602dff90364.jpeg
 project: homelab
 draft: false
 ---
-*A confession from someone who now runs two servers and a 30U rack in his basement: until about a month ago, the terminal scared me.*
+*A confession from someone who now runs two servers in a 30U rack in his basement: until about a month ago, the terminal scared me.*
 
 "Growing up" in my career meant wearing a lot of similar looking hats: UX analyst, then business analyst, then analytics engineer, now product management -- SQL was always my comfort zone. Give me a database & a graphical editor to poke at it with, and I was a happy guy. Anything past that felt like somebody else's territory. Linux looked like a lot to learn. PowerShell straight up spooked me. No buttons, no menus, just a cursor blinking at me like I was supposed to know what to say.
 
