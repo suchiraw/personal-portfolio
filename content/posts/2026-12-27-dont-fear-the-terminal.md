@@ -2,8 +2,8 @@
 title: Don't fear the terminal
 date: 2026-12-27
 summary: >-
-  I spent my whole career politely avoiding the black window with the blinking
-  cursor. Then I built a homelab, and one small command changed my mind.
+  I spent a decade politely avoiding the black window with the blinking cursor.
+  Then I built a homelab, and one small command changed my mind.
 thumbnail: img/Gemini_Generated_Image_7101b602dff90364.jpeg
 project: homelab
 draft: false
