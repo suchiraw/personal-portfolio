@@ -14,6 +14,10 @@
       {% endif %}
     </header>
     <article class="prose prose--post">
+      {# The chosen thumbnail opens the post, unless the text already shows that image #}
+      {% if post.thumbnail and post.thumbnail not in post.html %}
+      <figure class="illustration"><div class="frame"><img src="{{ base }}/{{ post.thumbnail }}" alt="Illustration for {{ post.title }}"></div></figure>
+      {% endif %}
       {{ post.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}
     </article>
     <footer class="pager">
