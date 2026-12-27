@@ -12,10 +12,9 @@ draft: false
 
 "Growing up" in my career meant wearing a lot of similar looking hats: UX analyst, then business analyst, then analytics engineer, now product management -- SQL was always my comfort zone. Give me a database & a graphical editor to poke at it with, and I was a happy guy. Anything past that felt like somebody else's territory. Linux looked like a lot to learn. PowerShell straight up spooked me. No buttons, no menus, just a cursor blinking at me like I was supposed to know what to say.
 
+## If Claude doesn't get to type, someone else has to
 
-## Somebody had to type
-
-When I started building [my homelab](/projects/homelab/) with Claude, I set a firm rule: the agent never gets direct access to the server. It can propose changes & explain them, but it can't log in. Working in financial services beat human-in-the-loop-always thinking into my head, and this area in my personal life felt like it could benefit from that particular ideology
+When I started building [my homelab](/projects/homelab/) with Claude, I set a firm rule: the agent never gets direct access to the server. It can propose changes & explain them, but it can't log in. Working in financial services beat human-in-the-loop-always thinking into my head, and this area in my personal life felt like it could benefit from that particular ideology too.
 
 What I hadn't thought through is that *somebody* still had to log in and type the commands. Surely there was someone more qualified, right?
 
@@ -31,7 +30,7 @@ pct enter 100
 
 Then one day I just typed it. No asking, no scrolling back through the chat to find it. My fingers knew where to go.
 
-It's three words. It is objectively not impressive. I was thrilled.
+It's three words. It is objectively not impressive. **I was thrilled.**
 
 The best part is that it isn't even a Docker command, which I can now explain to you. `pct` is Proxmox's tool for managing its containers, `100` is the ID number of mine and `enter` does exactly what it says. Docker just happens to live in there. A month ago I didn't know enough to be wrong about that.
 
@@ -51,13 +50,13 @@ Once that clicked, Linux stopped looking like a wall and started looking like a 
 
 On Christmas Day, the power went out. The server came back up by itself like a champ. Seventeen of the apps on it did not.
 
-The old me would have gone looking for a button to press. This time I opened a terminal, and Claude and I worked through it. The answer was kind of delightful: the server boots faster than my router does. Docker was starting up before the server's container had been handed a network address, finding nothing there and giving up. One command brought everything back, and one more taught Docker to wait its turn.
+The old me would have gone looking for a button to press, or sent a blind power cycle + a prayer. This time I opened a terminal, and Claude and I worked through it. The answer was kind of delightful: the server boots faster than my router does. Docker was starting up before the server's container had been handed a network address, finding nothing there and giving up. One command brought everything back, and one more taught Docker to wait its turn.
 
-No graphical editor was ever going to tell me that story. That's the part I didn't expect to **enjoy**. The terminal is where you get to ask the machine what happened, and it answers you with pages of logs.
+No graphical editor was ever going to tell me that story. That's the part I didn't expect to **enjoy**. The terminal is where you get to ask the machine what happened, and it answers you with pages of logs (as long as you don't typo your question).
 
 ## If it spooks you too
 
-1. **Ask "why" about every command.** Paste nothing you can't explain back in a sentence. An AI agent will never get tired of you asking, and I have tested this extensively.
+1. **Ask "why" about every command.** Never paste and execute a command you can't explain back in a sentence. An AI agent will never get tired of you asking, and I have tested this extensively. If you're like me and you learn by doing, this is a great way to build the mental muscle memory.
 2. **Learn which commands only look.** A lot of them just show you things and change nothing. Wander around with those first.
 3. **Practice on something you're allowed to break.** An old PC from the basement is perfect. The laptop with your medical records is not.
 4. **Let repetition do the work.** I never sat down to memorize anything. I just needed the same door opened enough times that I learned where the handle was.
