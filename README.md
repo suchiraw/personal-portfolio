@@ -69,7 +69,9 @@ Writing conventions:
 
 Create `content/posts/YYYY-MM-DD-title.md` with `title`, `date` and `summary` at the top. The date
 prefix is dropped from the URL (`/writing/title/`). Add `project: homelab` to link the post and project
-to each other. The home-page thumbnail is the first image in the post, unless you set `thumbnail:`.
+to each other. Set `thumbnail: img/name.png` to show an image on
+the home page and at the top of the post (skipped if the text already includes it). Without it, the home page
+uses the first image in the post.
 
 ## Preview locally
 
