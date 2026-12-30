@@ -9,6 +9,7 @@ text never touches the layout. Every push to `main` (including Pages CMS saves) 
 site.yml                    home page text, links, skills, base path
 content/projects/*.md       one file per project (fields at the top, page text below)
 content/projects/*.hero.html   optional custom block under a project's header (e.g. a diagram)
+content/ecosystem.md        the Ecosystem page: the map of how every project fits together
 content/about.md            About page: photo, headline, bio, quick facts (contact cards use site.yml links + email)
 content/posts/*.md          blog posts (the Writing section appears once there is one)
 static/img/                 images: screenshots, leaves, illustrations
@@ -30,6 +31,13 @@ GitHub and open this repo. "Projects", "Writing" and "Home page & settings" appe
 
 Edit `content/about.md`. Put your photo in `static/img/` (e.g. `me.jpg`) and set `photo: img/me.jpg`.
 A portrait (taller than wide) photo fits best. The contact cards come from `email` and `links` in `site.yml`.
+
+### Ecosystem page
+
+`content/ecosystem.md` is the living map. A box in `layers:` that names a `project:` takes its title, status and link from that
+project's page, so change those there. Boxes without a page set their own `name`, `status` and `url`. After an edit, bump
+`updated:` and add a line under "What changed lately". `draft: true` hides the page, its menu link and every card that points to it.
+The diagram's source is `tools/homelab-ecosystem.html`; `python tools/render-images.py homelab-ecosystem` redraws it.
 
 ### Adding a project
 

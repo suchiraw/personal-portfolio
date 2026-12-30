@@ -69,6 +69,44 @@ content:
         type: code
         options: { format: markdown }
 
+  - name: ecosystem
+    label: Ecosystem (living map)
+    type: file
+    path: content/ecosystem.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: draft, label: Draft (hide from site), type: boolean }
+      - { name: updated, label: Last updated, type: date, description: "Shown at the top of the page" }
+      - { name: kicker, label: Small text above the title, type: string }
+      - { name: summary, label: Summary (home page card), type: text }
+      - { name: intro, label: Intro (top of the page), type: text }
+      - name: layers
+        label: Map layers
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: note, type: string }
+          - name: items
+            label: Boxes
+            type: object
+            list: true
+            fields:
+              - { name: need, label: What it does for me, type: string }
+              - { name: project, label: "Project (file name, e.g. media-stack)", type: string, description: "Fills in the name, status and link from that project's page" }
+              - { name: name, label: Name (only without a project), type: string }
+              - name: status
+                label: Status (only without a project)
+                type: select
+                options: { values: [Live, In progress, Next, Planned] }
+              - { name: url, label: Link (only without a project), type: string }
+              - { name: text, label: One line about it, type: text }
+      - name: body
+        label: Page content (Markdown)
+        type: code
+        options: { format: markdown }
+
   - name: posts
     label: Writing
     type: collection
