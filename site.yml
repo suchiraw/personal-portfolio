@@ -47,6 +47,6 @@ skills:
     items:
       - Obsidian
       - Syncthing
-      - Gemini CLU
+      - Gemini CLI
       - Python (pandoc)
 base_url: /personal-portfolio

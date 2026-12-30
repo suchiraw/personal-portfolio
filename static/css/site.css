@@ -64,6 +64,9 @@ h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.02em; margin: 0; }
 .wordmark span { color: var(--accent); }
 .nav-links { display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; }
 .nav-links a, .nav-back { color: var(--muted); font-size: 15px; }
+.nav-links a { color: var(--text); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }   /* readable over the leaf */
+.nav-links .nav-eco { color: var(--accent); }
+.nav-links a:hover { color: var(--accent-soft); }
 
 /* ---------- buttons, pills ---------- */
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 38px; }
@@ -309,7 +312,17 @@ figure.illustration figcaption { margin-top: 12px; font-size: 13px; color: var(-
 .callout span:last-child { font-size: 15px; color: var(--muted); }
 .prose a.callout { color: var(--text); }
 .prose--post .cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-.callout--home { margin: 0 0 24px; }
+/* home page banner for the Ecosystem page */
+.eco-banner { margin-bottom: 72px; border-color: var(--rim); }
+.eco-banner .card-panel--wide { height: 440px; }
+.eco-banner .card-wide { max-width: 940px; }
+.eco-banner .label { margin: 0; font-size: 13px; color: var(--accent); }
+.eco-banner h2 { margin: 8px 0 0; font-size: 38px; }
+.eco-banner .btn { border-color: var(--rim); }
+@media (max-width: 600px) { .eco-banner { margin-bottom: 40px; } .eco-banner .card-panel--wide { height: 210px; } .eco-banner h2 { font-size: 30px; } }
+/* the "Next project" card only appears where a row has room for it */
+@media (min-width: 1072px) { .soon--wide { grid-column: span 2; } .soon--not3 { display: none; } }
+@media (max-width: 1071px) { .soon--not2 { display: none; } }
 .badge--link:hover { border-color: var(--rim); color: var(--accent-soft); }
 
 /* ---------- ecosystem: a stack of layers, read top to bottom ---------- */

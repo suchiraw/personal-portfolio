@@ -3,6 +3,7 @@ title: The Ecosystem
 draft: false
 updated: 2026-12-30
 kicker: Living reference
+banner: img/homelab-ecosystem.png
 summary: >-
   How everything I'm building fits together, and around me. Kept up to date as
   the pieces change.
@@ -86,7 +87,7 @@ The easiest way to explain a system is to follow something through it.
 
 ### Follow an article I saved
 
-I clip it from my browser. Syncthings carries it to the server, where the wiki agent reads it and proposes which pages to update. I approve, and the new pages sync back to my phone. The next time I wonder what I thought about something, it's already written down & linked to everything else I know about it. 
+I clip it from my browser. Syncthing carries it to the server, where the wiki agent reads it and proposes which pages to update. I approve, and the new pages sync back to my phone. The next time I wonder what I thought about something, it's already written down & linked to everything else I know about it. 
 
 ### Follow a bank export
 
@@ -98,7 +99,7 @@ It starts as a chat with Claude and turns into a pull request. I merge it from m
 
 ## Under the hood
 
-<a class="screen" href="/img/homelab-ecosystem.png" target="_blank" rel="noopener"><img src="img/homelab-ecosystem.png" alt="Architecture diagram. Phones and PC connect over Tailscale, GitHub is pulled every five minutes, a Raspberry Pi checks both servers and alerts go to Discord. PVE1 runs the apps and the Datacenter Manager. PVE2 is reserved for custom apps and Home Assistant. Each server backs up to the other nightly."></a>
+<a class="screen" href="/img/homelab-ecosystem.png" target="_blank" rel="noopener"><img src="img/homelab-ecosystem.png" alt="Architecture diagram. Phones, PC, TVs and tablets connect over home Wi-Fi or Tailscale, GitHub is pulled every five minutes, a Raspberry Pi checks both servers and alerts go to Discord. PVE1 runs the apps and the Datacenter Manager. PVE2 is reserved for custom apps and Home Assistant. Each server backs up to the other nightly."></a>
 
 | Where | What | Made of | Status |
 |---|---|---|---|

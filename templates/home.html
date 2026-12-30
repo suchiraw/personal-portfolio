@@ -5,8 +5,8 @@
 {% endblock %}
 {% block navlinks %}
       <div class="nav-links">
+        {% if eco %}<a class="nav-eco" href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
         <a href="#projects">Projects</a>
-        {% if eco %}<a href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
         <a href="#skills">Skills</a>
         {% if posts %}<a href="#writing">Writing</a>{% endif %}
         <a href="{{ base }}/about/">About</a>
@@ -19,22 +19,33 @@
       <h1 class="gradient-text">{{ site.name }}</h1>
       <div class="lede">{{ site.intro | md }}</div>
       <div class="actions">
+        {% if eco %}<a class="btn btn--primary" href="{{ base }}/ecosystem/">{{ eco.title }}</a>{% endif %}
         {% for link in site.links %}
           {% if link.url %}
-          <a class="btn{% if loop.first %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
+          <a class="btn{% if loop.first and not eco %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
           {% endif %}
         {% endfor %}
       </div>
     </section>
+
+    {% if eco %}
+    {# The banner: the living map of everything, above the projects it connects #}
+    <a class="project-card project-card--featured eco-banner" href="{{ base }}/ecosystem/">
+      {% if eco.banner %}<div class="card-panel card-panel--wide"><img class="card-wide" src="{{ base }}/{{ eco.banner | urlencode }}" alt=""></div>{% endif %}
+      <div class="card-body">
+        <p class="label label--accent">{{ eco.kicker }}{% if eco.updated_label %} | Updated {{ eco.updated_label }}{% endif %}</p>
+        <h2>{{ eco.title }}</h2>
+        <p>{{ eco.summary }}</p>
+        <span class="btn">See how it all fits →</span>
+      </div>
+    </a>
+    {% endif %}
 
     <section id="projects" class="block">
       <div class="block-head">
         <h2>Projects</h2>
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      {% if eco %}
-      <a class="callout callout--home" href="{{ base }}/ecosystem/"><span class="label">{{ eco.kicker }}</span><strong>{{ eco.title }}</strong><span>{{ eco.summary }}</span></a>
-      {% endif %}
       <div class="project-grid">
         {% set rest = [] %}
         {% for p in projects %}
@@ -94,8 +105,10 @@
             </div>
           {% if vid %}</div>{% else %}</a>{% endif %}
         {% endfor %}
-        {% if rest|length is odd %}
-          <div class="project-card project-card--soon">
+        {# Fills whatever the last row has left: rows are 3 wide on desktop, 2 on tablets #}
+        {% set over3, over2 = rest|length % 3, rest|length % 2 %}
+        {% if over3 or over2 %}
+          <div class="project-card project-card--soon{% if over3 == 1 %} soon--wide{% elif over3 == 0 %} soon--not3{% endif %}{% if not over2 %} soon--not2{% endif %}">
             <span class="label">Coming soon</span>
             <div><h3>Next project</h3><p>Currently in the works.</p></div>
           </div>

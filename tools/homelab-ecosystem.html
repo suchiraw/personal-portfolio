@@ -38,7 +38,7 @@ body { background: var(--bg); margin: 0; }
   </defs></svg>
 
   <div class="outside">
-    <div class="card" id="phones"><strong>Phones &amp; PC</strong><p>Mine and my household's, at home or away</p></div>
+    <div class="card" id="phones"><strong>Phones, PC, TVs &amp; tablets</strong><p>Our devices only, at home or away</p></div>
     <div class="card" id="github"><strong>GitHub</strong><p>Claude opens a PR, I review and merge</p></div>
     <div class="card water" id="pi"><strong>Raspberry Pi</strong><p>Pi-hole and a watchdog, outside both servers</p></div>
     <div class="card" id="discord"><strong>Discord</strong><p>Where every alert lands</p></div>
@@ -93,7 +93,7 @@ document.fonts.ready.then(() => {
   };
   const all = box("both"), dk = box("docker"), mid = (box("phones").b + all.t) / 2;
   const ph = box("phones"), gh = box("github"), pi = box("pi"), dc = box("discord");
-  line(`M${ph.x} ${ph.b}V${all.t}`, "Tailscale, no open ports", ph.x, mid);
+  line(`M${ph.x} ${ph.b}V${all.t}`, "home Wi-Fi or Tailscale", ph.x, mid);
   line(`M${gh.x} ${gh.b}V${dk.t}`, "pulled every 5 min", gh.x, mid);
   line(`M${pi.x} ${pi.b}V${all.t}`, "checks both", pi.x, mid);
   line(`M${dc.x} ${all.t}V${dc.b}`, "app, drive and backup alerts", dc.x, mid);
