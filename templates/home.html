@@ -3,16 +3,6 @@
   <img class="leaf leaf--home-top" src="{{ base }}/img/leaf-a.svg" alt="" aria-hidden="true">
   <img class="leaf leaf--home-low" src="{{ base }}/img/leaf-b.svg" alt="" aria-hidden="true">
 {% endblock %}
-{% block navlinks %}
-      <div class="nav-links">
-        {% if eco %}<a class="nav-eco" href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        {% if posts %}<a href="#writing">Writing</a>{% endif %}
-        <a href="{{ base }}/about/">About</a>
-        <a href="{{ base }}/about/#contact">Contact</a>
-      </div>
-{% endblock %}
 {% block content %}
     <section class="hero{% if eco %} hero--banner{% endif %}">
       <p class="kicker">{{ site.kicker }}</p>

@@ -22,14 +22,16 @@
   <div class="wrap">
     <nav class="nav">
       <a class="wordmark" href="{{ base }}/">{{ site.handle }}<span>.</span></a>
-      {% block navlinks %}
+      {# One menu for every page. `section` (set in build.py) marks where the reader is. #}
+      {% macro item(name, href, key) -%}<a href="{{ base }}{{ href }}"{% if section == key %} aria-current="page"{% endif %}>{{ name }}</a>{%- endmacro %}
       <div class="nav-links">
-        {% if eco %}<a class="nav-eco" href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
-        <a href="{{ base }}/#projects">Projects</a>
-        <a href="{{ base }}/about/">About</a>
-        <a href="{{ base }}/about/#contact">Contact</a>
+        {% if eco %}{{ item("Ecosystem", "/ecosystem/", "ecosystem") }}{% endif %}
+        {{ item("Projects", "/#projects", "projects") }}
+        {{ item("Skills", "/#skills", "skills") }}
+        {% if posts %}{{ item("Writing", "/#writing", "writing") }}{% endif %}
+        {{ item("About", "/about/", "about") }}
+        {{ item("Contact", "/about/#contact", "contact") }}
       </div>
-      {% endblock %}
     </nav>
     {% block content %}{% endblock %}
   </div>
