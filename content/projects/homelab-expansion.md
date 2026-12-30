@@ -57,7 +57,7 @@ A month into [my homelab](/projects/homelab/), one old gaming PC was doing every
 
 *"Normally, I would start with a problem statement and work into the best solution design, then resource acquisition, then build. However, sometimes in life you're given the resources first before you know what problems you're really solving. I chose a simple path here -- **when you're handed lemons, its best to make some lemonade with them**"*
 
-Quickly, I realized the flaws in my original server's design: Backups of my containers sit in the same machine, but on a different drive. Totally fine for rolling back a claude-made-and-i-approved whoopsie, but not great if a power surge takes out the entire box. A value-add way to use the second box should include expanding my playground, while also making it more resilient to failures.
+Quickly, I realized the flaws in my original server's design: Backups of my containers sit in the same machine, but on a different drive. Totally fine for rolling back a claude-made-and-I-approved whoopsie, but not great if a power surge takes out the entire box. A value-add way to use the second box should include expanding my playground, while also making it more resilient to failures.
 
 ## What we built
 
