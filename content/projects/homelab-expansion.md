@@ -5,7 +5,7 @@ featured: false
 draft: false
 date: 2026-12-30
 kicker: Infrastructure
-status: In progress
+status: Live
 status_note: Live
 summary: >-
   A second server, backups that live outside the box they protect, one screen to
