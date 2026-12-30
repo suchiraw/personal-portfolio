@@ -10,13 +10,13 @@ status_note: "Live "
 notes:
   - Config repo is private
 summary: >-
-  An old gaming PC rebuilt as a private cloud: the platform that every app I
+  An old gaming PC rebuilt as a private cloud: the platform that most apps I
   self-host now runs on. Proxmox, ZFS and GitOps, reachable only from our
-  phones.
+  devices.
 intro: >-
   An old gaming PC collecting dust in the basement, rebuilt as a private cloud
   for my household and a platform for everything I want to self-host. It's
-  reachable only from our phones, co-built with a coding AI agent, and every
+  reachable only from our devices, co-built with a coding AI agent, and every
   change ships through a pull request. This is the story of standing it up.
 tags:
   - Proxmox
@@ -25,7 +25,7 @@ tags:
   - ZFS
 facts:
   - label: Project Type
-    value: Multi-Layer Infrastructure
+    value: Infrastructure
   - label: Hardware
     value: i5-9400F | GTX 1070 | 32 GB RAM
   - label: Platform
@@ -53,7 +53,7 @@ leaf_flip: true
 ---
 ## The problem
 
-On one hand, I had a 7-year-old gaming PC that was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibe coding via work, I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only my phone and my wife's should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
+On one hand, I had a 7-year-old gaming PC that was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibe coding via work, I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only our devices should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
 
 On the metaphorical third hand, I estimated that I would need at least a few weeks of hardcore sysadmin-level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibe coder's dream playground I wanted. 
 
