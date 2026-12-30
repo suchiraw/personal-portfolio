@@ -10,7 +10,7 @@ draft: false
 ---
 *A confession from someone who now runs two servers in a 30U rack in his basement: until about a month ago, the terminal scared me.*
 
-"Growing up" in my career meant wearing a lot of similar looking hats: UX analyst, then business analyst, then analytics engineer, now product management -- SQL was always my comfort zone. Give me a database & a graphical editor to poke at it with, and I was a happy guy. Anything past that felt like somebody else's territory. Linux looked like a lot to learn. PowerShell straight up spooked me. No buttons, no menus, just a cursor blinking at me like I was supposed to know what to say.
+"Growing up" in my career meant wearing a lot of similar-looking hats: UX analyst, then business analyst, then analytics engineer, now product management -- SQL was always my comfort zone. Give me a database & a graphical editor to poke at it with, and I was a happy guy. Anything past that felt like somebody else's territory. Linux looked like a lot to learn. PowerShell straight up spooked me. No buttons, no menus, just a cursor blinking at me like I was supposed to know what to say.
 
 ## If Claude doesn't get to type, someone else has to
 
@@ -44,7 +44,7 @@ Here's what I wish someone had told me ten years ago: if you write SQL, you alre
 - Piping one command into the next is stacking CTEs
 - `rm` is a `DELETE` with no transaction to roll back, so yes, a healthy amount of fear can stay
 
-Once that clicked, Linux stopped looking like a wall and started looking like a book I was starting to get the hang of reading, with a pretty decent tutor by my side (claude) -- the whole thing felt much less like a daunting cliff to climb.
+Once that clicked, Linux stopped looking like a wall and started looking like a book I was starting to get the hang of reading, with a pretty decent tutor by my side (Claude) -- the whole thing felt much less like a daunting cliff to climb.
 
 ## It broke on Christmas
 

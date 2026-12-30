@@ -50,7 +50,7 @@ layers:
     items:
       - need: Somewhere to run it
         project: homelab
-        text: The first server, and the platform every app is built on.
+        text: The first server, and the platform most apps are built on.
       - need: Somewhere to fall back to
         project: homelab-expansion
         text: A second server. Each one keeps the other's backups.
@@ -105,8 +105,8 @@ It starts as a chat with Claude and turns into a pull request. I merge it from m
 |---|---|---|---|
 | PVE1 | Media | Jellyfin, Sonarr, Radarr, Bazarr | Live |
 | PVE1 | Local AI | Ollama, Open WebUI, SearXNG | Live |
-| PVE1 | Data | Postgres, tables as code, uploader, AI tools | In progress |
-| PVE1 | Notes | Obsidian vault, Syncthing, wiki agent | In progress |
+| PVE1 | Data | Postgres, tables as code, uploader, AI tools | Live |
+| PVE1 | Notes | Obsidian vault, Syncthing, wiki agent | Live |
 | PVE1 | Core | GitOps sync, Homepage, Uptime Kuma, Datacenter Manager | Live |
 | PVE2 | Backups | PVE1's containers, databases and notes, every night | Live |
 | PVE2 | Custom apps | My own tools, starting with a reusable template | Next |

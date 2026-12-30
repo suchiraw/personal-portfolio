@@ -53,11 +53,11 @@ leaf_flip: true
 ---
 ## The problem
 
-A month into [my homelab](/projects/homelab/), one old gaming PC was doing everything: media, notes, a database, local AI & most of the monitoring that watched over it. It worked well enough that I started leaning on it, which is great. One day when we were cleaning out our storage space, my wife found an older PC she hasn't used in a year and decided to donate it to the cause.
+A month into [my homelab](/projects/homelab/), one old gaming PC was doing everything: media, notes, a database, local AI & most of the monitoring that watched over it. It worked well enough that I started leaning on it, which is great. One day when we were cleaning out our storage space, my wife found an older PC she hadn't used in a year and decided to donate it to the cause.
 
-*"Normally, I would start with a problem statement and work into the best solution design, then resource acquisition, then build. However, sometimes in life you're given the resources first before you know what problems you're really solving. I chose a simple path here -- **when you're handed lemons, its best to make some lemonade with them**"*
+*"Normally, I would start with a problem statement and work into the best solution design, then resource acquisition, then build. However, sometimes in life you're given the resources first before you know what problems you're really solving. I chose a simple path here -- **when you're handed lemons, it's best to make some lemonade with them**"*
 
-Quickly, I realized the flaws in my original server's design: Backups of my containers sit in the same machine, but on a different drive. Totally fine for rolling back a claude-made-and-I-approved whoopsie, but not great if a power surge takes out the entire box. A value-add way to use the second box should include expanding my playground, while also making it more resilient to failures.
+Quickly, I realized the flaws in my original server's design: Backups of my containers sit in the same machine, but on a different drive. Totally fine for rolling back a Claude-made-and-I-approved whoopsie, but not great if a power surge takes out the entire box. A value-add way to use the second box should include expanding my playground, while also making it more resilient to failures.
 
 ## What we built
 
@@ -73,7 +73,7 @@ Every night, each server sends its backups to the other. Neither one can delete 
 Proxmox Datacenter Manager shows both servers on one page. It runs in one small container, and I can get to it from my phone via Tailscale.
 
 ### A homepage with two jobs
-My day one homepage had started to bloat over time with me bolting on monitoring and links to every new thing I stood up. I decided now was a good time to redesign the experience from the ground up as a **one-stop-shop** for my homelab. I went with a simple design: one page for apps & tiles that link out within, and another to monitor just the datapoints i care about from both servers (storage, system utilization & drive health).
+My day-one homepage had started to bloat over time with me bolting on monitoring and links to every new thing I stood up. I decided now was a good time to redesign the experience from the ground up as a **one-stop shop** for my homelab. I went with a simple design: one page for apps & tiles that link out within, and another to monitor just the data points I care about from both servers (storage, system utilization & drive health).
 
 </div>
 
@@ -111,12 +111,12 @@ The disk health alert we'd set up earlier that same day had been asking the driv
 
 Then I looked at the storage bars and found 337 GB of duplicate files left over from when I first moved everything in. Every one of them already had a copy in my library. Gone.
 
-Finally, I found a new problem to tackle: the drive i chose to hold all of my docker containers is a samsung 850 EVO with **8.5 years** of power on time. Best to find a plan B there sooner than later, future me.
+Finally, I found a new problem to tackle: the drive I chose to hold all of my Docker containers is a Samsung 850 EVO with **8 years** of power-on time. Best to find a plan B there sooner than later, future me.
 
 ## What's next
 
 - **Put PVE2 to work:** the first custom app lands there, then Home Assistant once the smart switches are in.
-- **Some hardware optimization:** the second box may not be exactly as powerful as I remember, but hopefully a cheap fix with some smart buys on the secondhand market.
+- **Some hardware optimization:** the second box may not be exactly as powerful as I remember, but hopefully it's a cheap fix with some smart buys on the secondhand market.
 
 ## Lessons learned
 

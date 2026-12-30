@@ -43,7 +43,7 @@ skills:
   - GitOps
   - ZFS
   - Tailscale
-  - systemd
+  - Systemd
   - Bash
   - NVIDIA drivers
   - Linux
@@ -53,7 +53,7 @@ leaf_flip: true
 ---
 ## The problem
 
-On one hand, I had a 7-year-old gaming PC that was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibe coding via work, I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only our devices should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
+On one hand, I had an 8-year-old gaming PC that was sitting idle in the basement for a year after we moved into our new home. On the other, I noticed our media, notes and data lived on scattered drives and cloud services. As I started to get a firmer grasp on vibe coding via work, I wanted one place for storage, media, local AI and backends for personal apps I intended to start tinkering with. Only our devices should be able to reach it from outside of the house, it should be manageable without walking downstairs, and it had to be safe to break things on as a place for me to learn new skills.
 
 On the metaphorical third hand, I estimated that I would need at least a few weeks of hardcore sysadmin-level studying in order to bring my knowledge across all of these platforms & services to a depth needed to stand up the vibe coder's dream playground I wanted. 
 
@@ -67,9 +67,9 @@ On the metaphorical third hand, I estimated that I would need at least a few wee
 Everything on the server is defined in one Git repo. Changes go through a pull request, and the server pulls and applies them itself.
 
 ### Private by default
-No open ports. Phones connect over a Tailscale mesh with HTTPS certificates, and secrets never touch Git.
+No open ports. Our devices connect over a Tailscale mesh with HTTPS certificates, and secrets never touch Git.
 
-### One GPU, shared by every app
+### One GPU, shared between apps
 The GTX 1070 is shared into the container that runs my apps instead of being locked to a single one. Video transcoding and local AI both get to use it.
 
 ### Storage that forgives
@@ -84,9 +84,9 @@ A home page with a tile for every app, so nobody in the house has to remember an
 
 Proxmox runs on the box. Docker lives in one unprivileged LXC container with the GTX 1070 shared into it, so the CPU without integrated graphics keeps a working host console and no single-GPU passthrough is needed. Each service is a Docker Compose stack in its own folder.
 
-Every app publishes only on the server's home-network address, and Tailscale serves the same ports to our phones with HTTPS certificates, so nothing listens on the public internet.
+Every app publishes only on the server's home-network address, and Tailscale serves the same ports to our devices with HTTPS certificates, so nothing listens on the public internet.
 
-Deployment is deliberately boring and deterministic: a systemd timer runs a short shell script every five minutes that fetches `main`, resets to it and runs `docker compose up` for each stack, using secrets that exist only on the server. I chose a script I can read in one sitting over a GitOps tool, and that choice also made the AI workflow below safe.
+Deployment is deliberately boring and deterministic: a Systemd timer runs a short shell script every five minutes that fetches `main`, resets to it and runs `docker compose up` for each stack, using secrets that exist only on the server. I chose a script I can read in one sitting over a GitOps tool, and that choice also made the AI workflow below safe.
 
 I built most of this with an AI coding agent, kept on a short leash: the repo is its only access, and every change is a pull request I review.
 

@@ -7,7 +7,7 @@ intro: >-
   through the build & what I learned along the way. 
 
 
-  *All of the words on this site are my own, but the agents under my supervision
+  *Words on this site are my own, but the agents under my supervision
   are much better at building cool CSS than I am.*
 email: suchiraw.biz@gmail.com
 year: 2026
@@ -21,7 +21,7 @@ skills:
   - title: Building with AI
     items:
       - Claude | Claude Code
-      - Hermes | Qwen3 | Gemma4
+      - Hermes | Qwen3 | Gemma 4
       - GitHub | GitOps
   - title: Personal App Stack
     items:
@@ -32,21 +32,21 @@ skills:
     items:
       - Proxmox | LXC | Docker | ZFS
       - Tailscale
-      - Ollama | OpenwebUI
+      - Ollama | Open WebUI
       - Jellyfin | *arr stack
       - "Uptime Kuma | Raspberry Pi Watchdog "
-      - Discord Webhook
+      - Discord Webhooks
   - title: Personal Data Stack
     items:
       - Postgres | DBeaver
       - Atlas
       - Streamlit
       - MCP Tool Server
-      - Python (pandas | psycopg)
+      - Python (Pandas | Psycopg)
   - title: Personal Knowledge Stack
     items:
       - Obsidian
       - Syncthing
       - Gemini CLI
-      - Python (pandoc)
+      - Python (Pandoc)
 base_url: /personal-portfolio
