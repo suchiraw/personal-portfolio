@@ -7,12 +7,13 @@ summary: >-
   How everything I'm building fits together, and around me. Kept up to date as
   the pieces change.
 intro: >-
-  Every project on this site started as one small problem of mine. Somewhere
-  along the way they started leaning on each other, and now it feels less like a
-  pile of projects and more like a system I live in. This page is the map.
+  Every project on this site started as a solution to one small problem of mine.
+  Over time, they started leaning on each other, and now it feels less like a
+  pile of point solutions and more like a system I live in. This page is the
+  map.
 layers:
-  - title: What I reach for
-    note: The parts I touch every day
+  - title: Frontline
+    note: The parts I use frequently
     items:
       - need: Keep my habits honest
         project: dailies
@@ -57,14 +58,16 @@ layers:
         status: Live
         text: Our devices and servers on one private network. No open ports.
       - need: A safe way to change it
-        name: GitHub
+        name: Vibe coding, on a leash
         status: Live
         url: /writing/vibe-coding-on-a-leash/
-        text: Claude opens a pull request, I approve it and the server applies it.
+        text: >-
+          Claude opens a pull request, I review & approve it and the server
+          applies it.
   - title: What's coming
     note: Not built yet
     items:
-      - need: A home for my own tools
+      - need: A home for my own apps
         name: Custom apps
         status: Next
         text: The first ones land on the second server.
@@ -83,15 +86,15 @@ The easiest way to explain a system is to follow something through it.
 
 ### Follow an article I saved
 
-I clip it from my browser. **Syncthing** carries it to the server, where the wiki agent reads it and proposes which pages to update. I approve, and the new pages sync back to my phone. The next time I wonder what I thought about something, it's already written down & linked to everything else I know about it. ([AI Second Brain](/projects/second-brain/))
+I clip it from my browser. Syncthings carries it to the server, where the wiki agent reads it and proposes which pages to update. I approve, and the new pages sync back to my phone. The next time I wonder what I thought about something, it's already written down & linked to everything else I know about it. 
 
 ### Follow a bank export
 
-I drop the file into the uploader. Account numbers get masked and duplicates get skipped before a single row lands in **Postgres**. Then I ask a question in plain English, and a model running on my own GPU writes the SQL and answers. Nothing leaves the house. ([Finances Bot & Data Platform](/projects/data-platform/))
+I drop the file into the uploader. Account numbers get masked and duplicates get skipped before a single row lands in Postgres. Then I ask a question in plain English, and a model running on my own GPU writes the SQL and answers. Nothing leaves the house. 
 
 ### Follow a new idea
 
-It starts as a chat with Claude and turns into a pull request. I merge it from my phone, and within five minutes the server has picked it up. It gets a tile on the homepage, a check in monitoring and a spot in that night's backup. That loop is the reason this keeps growing. ([Homelab](/projects/homelab/))
+It starts as a chat with Claude and turns into a pull request. I merge it from my phone, and within five minutes the server has picked it up. It gets a tile on the homepage, a check in monitoring and a spot in that night's backup. That loop is the reason this keeps growing. 
 
 ## Under the hood
 
@@ -118,7 +121,7 @@ Everything above follows the same handful of rules, which is most of why it work
 2. **The repo is the truth.** If it's running, it's written down. If a server died tomorrow, the instructions to rebuild it wouldn't die with it.
 3. **I approve every change.** Claude does the typing. The merge button is mine.
 4. **Sensitive data stays home.** Our finances never leave the house. When something does need a cloud model, like the wiki agent today, I choose what it gets to read.
-5. **Use what's in the house.** Old PCs, an old GPU and a tiny Raspberry Pi. Nothing gets replaced until it breaks.
+5. **Use what's in the house.** Old PCs, an old GPU and a tiny Raspberry Pi. Nothing gets replaced until it breaks, or a clear case for an upgrade is made.
 6. **Everything has to earn its place.** Every app is one more thing to patch, watch and explain.
 
 ## What changed lately
