@@ -6,7 +6,7 @@ draft: false
 date: 2026-12-05
 kicker: "Monitoring "
 status: Live
-status_note: Live | part of the Homelab
+status_note: "Live "
 notes:
   - Expands the infrastructure -> adds a Pi Zero W
 summary: >-
