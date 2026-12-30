@@ -17,6 +17,7 @@
           <span class="badge"><i class="dot"></i>{{ project.status_note }}</span>
         {% endif %}
         {% for note in project.notes or [] %}<span class="badge badge--muted">{{ note }}</span>{% endfor %}
+        {% if eco and project.in_ecosystem %}<a class="badge badge--muted badge--link" href="{{ base }}/ecosystem/">See where it fits →</a>{% endif %}
       </div>
     </header>
 

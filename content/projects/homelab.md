@@ -10,13 +10,14 @@ status_note: "Live "
 notes:
   - Config repo is private
 summary: >-
-  An old gaming PC rebuilt as a private cloud: Proxmox, ZFS, local AI on a GTX
-  1070, deployed by GitOps.
+  An old gaming PC rebuilt as a private cloud: the platform that every app I
+  self-host now runs on. Proxmox, ZFS and GitOps, reachable only from our
+  phones.
 intro: >-
   An old gaming PC collecting dust in the basement, rebuilt as a private cloud
-  for my household: storage, media, notes, a SQL database, local AI and personal
-  app backends. It's reachable only from our phones, co-built with a coding AI
-  agent, and every change ships through a pull request.
+  for my household and a platform for everything I want to self-host. It's
+  reachable only from our phones, co-built with a coding AI agent, and every
+  change ships through a pull request. This is the story of standing it up.
 tags:
   - Proxmox
   - Docker
@@ -30,9 +31,9 @@ facts:
   - label: Platform
     value: Proxmox VE | Docker | ZFS
   - label: Timeline
-    value: Ongoing
+    value: Nov -- Dec 2026
 gallery:
-  - caption: Architecture
+  - caption: PVE1 at launch
     image: img/homelab-architecture.png
     style: wide
 skills:
@@ -45,10 +46,6 @@ skills:
   - systemd
   - Bash
   - NVIDIA drivers
-  - Ollama
-  - PostgreSQL
-  - Syncthing
-  - Uptime Kuma
   - Linux
   - AI-assisted development
 leaf: d
@@ -72,31 +69,16 @@ Everything on the server is defined in one Git repo. Changes go through a pull r
 ### Private by default
 No open ports. Phones connect over a Tailscale mesh with HTTPS certificates, and secrets never touch Git.
 
-### Local AI on an 8 GB GPU
-Open models via Ollama with a chat UI on my phone, plus private web search through self-hosted SearXNG. These LLMs can process the most sensitive data we want, inside our walls.
+### One GPU, shared by every app
+The GTX 1070 is shared into the container that runs my apps instead of being locked to a single one. Video transcoding and local AI both get to use it.
 
 ### Storage that forgives
 A ZFS mirror with automatic snapshots, migrated from two NTFS drives without losing the existing media library.
 
-### Watched from two places
-App checks on the server, plus a Raspberry Pi watchdog that notices when the whole server goes dark. Disk health, pool space and failed database schema changes alert to Discord too.
-
-### A dashboard that explains itself
-One home page with a tile for every app, live CPU, RAM and GPU use from the host, and a storage view of pool health, disk SMART status and what's filling each folder.
+### One front door
+A home page with a tile for every app, so nobody in the house has to remember an address.
 
 </div>
-
-## What runs on it
-
-The homelab is the platform; these are the projects living on it so far.
-
-<a class="callout" href="/projects/media-stack/"><span class="label">Project</span><strong>Home Media Stack</strong><span>A private Netflix for the house, with GPU transcoding and subtitles handled for us →</span></a>
-
-<a class="callout" href="/projects/monitoring/"><span class="label">Project</span><strong>Homelab Monitoring</strong><span>Two layers of uptime alerts, including one that survives the server dying →</span></a>
-
-<a class="callout" href="/projects/data-platform/"><span class="label">Project</span><strong>Finances Bot & Data Platform</strong><span>Tables as code, masked uploads and a local model that answers money questions →</span></a>
-
-<a class="callout" href="/projects/second-brain/"><span class="label">Project</span><strong>AI Second Brain</strong><span>An Obsidian wiki that an AI agent keeps organized, built on Andrej Karpathy's LLM Wiki pattern →</span></a>
 
 ## How it works
 
@@ -110,6 +92,29 @@ I built most of this with an AI coding agent, kept on a short leash: the repo is
 
 <a class="callout" href="/writing/vibe-coding-on-a-leash/"><span class="label">Writing</span><strong>Vibe coding, on a leash</strong><span>How the harness around the agent became the real engineering work →</span></a>
 
+## What runs on it
+
+The homelab is the platform. These are the projects that call it home, each with its own page.
+
+<a class="callout" href="/projects/media-stack/"><span class="label">Project</span><strong>Home Media Stack</strong><span>A private Netflix for the house, with GPU transcoding and subtitles handled for us →</span></a>
+
+<a class="callout" href="/projects/monitoring/"><span class="label">Project</span><strong>Homelab Monitoring</strong><span>Two layers of uptime alerts, including one that survives the server dying →</span></a>
+
+<a class="callout" href="/projects/data-platform/"><span class="label">Project</span><strong>Finances Bot & Data Platform</strong><span>Tables as code, masked uploads and a local model that answers money questions →</span></a>
+
+<a class="callout" href="/projects/second-brain/"><span class="label">Project</span><strong>AI Second Brain</strong><span>An Obsidian wiki that an AI agent keeps organized, built on Andrej Karpathy's LLM Wiki pattern →</span></a>
+
+Local AI runs here too: open models via Ollama with a chat UI on my phone, plus private web search through self-hosted SearXNG. It can process the most sensitive data we have, inside our walls. It doesn't have a page of its own because it's more of a shared helper, like when the Finances Bot needs a question answered.
+
+## Where this one ends
+
+This project had one job: turn an old PC into something I can build on. **That job is done.** A new app is now a folder in a repo and a pull request, and the platform underneath doesn't have to change for it.
+
+So this page gets to be finished. New apps get their own pages, and the second server has its own story.
+
+<a class="callout" href="/projects/homelab-expansion/"><span class="label">Next chapter</span><strong>Homelab Expansion</strong><span>A second server, backups in both directions and one screen to run it all →</span></a>
+
+<a class="callout" href="/ecosystem/"><span class="label">Living reference</span><strong>The Ecosystem</strong><span>How everything I'm building fits together, kept current →</span></a>
 
 ## Lessons learned
 
@@ -119,5 +124,5 @@ I built most of this with an AI coding agent, kept on a short leash: the repo is
 4. **Write it down as you go.** A runbook of every manual step and a log of every design decision made a full wipe and rebuild repeatable, and easy to hand to a collaborator, human or AI agent.
 5. **Bind ports on purpose.** Publishing an app on every network interface let Docker and Tailscale fight over the same port, which showed up as baffling SSL errors on my phone. Binding every app to the home-network address alone ended it.
 6. **Unprivileged means unprivileged.** A database crash-looped because the container's user couldn't read config files from the repo. The fix was one permission change in the deploy script, but finding it meant reading logs instead of guessing.
-7. **`latest` isn't a plan.** My deploy only pulls an image the first time, so containers quietly fall behind on fixes. Pinned versions with update PRs are next.
+7. **`latest` isn't a plan.** My deploy only pulls an image the first time, so containers quietly fall behind on fixes. Pinning versions from day one is the better habit.
 8. **Cut what doesn't earn its place.** I installed a BI tool and removed it a day later. Every service is something to patch, monitor and explain, so each one has to pay rent.

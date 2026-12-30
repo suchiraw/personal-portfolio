@@ -157,6 +157,36 @@ def load_posts():
     return posts
 
 
+def load_ecosystem(by_slug):
+    """The living map (content/ecosystem.md). Items that name a project take its title and status from that project's page."""
+    path = ROOT / "content/ecosystem.md"
+    if not path.exists():
+        return None
+    eco, body = read_md(path)
+    if eco.get("draft"):
+        return None
+    html, eco["toc"] = render_md(body)
+    eco["html"] = enhance(html)
+    d = eco.get("updated")
+    eco["updated_label"] = f"{d:%B} {d.day}, {d.year}" if hasattr(d, "strftime") else (d or "")
+    for layer in eco.get("layers") or []:
+        shown = []
+        for item in layer.get("items") or []:
+            if item.get("project"):
+                p = by_slug.get(item["project"])
+                if not p:            # hidden or misspelled project: leave it off the map
+                    print(f"ecosystem: no published project '{item['project']}', skipped")
+                    continue
+                p["in_ecosystem"] = True
+                item = {"name": p["title"], "status": p.get("status"), **item, "href": f"/projects/{p['slug']}/"}
+            else:
+                item = {**item, "href": item.get("url")}
+            item["status_class"] = STATUS_CLASSES.get(str(item.get("status") or "").strip().lower(), "planned")
+            shown.append(item)
+        layer["items"] = shown
+    return eco
+
+
 def main():
     site = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
     base = os.environ.get("BASE_URL", site.get("base_url", "")).rstrip("/")
@@ -166,6 +196,10 @@ def main():
         post["project_ref"] = by_slug.get(post.get("project"))
     for p in projects:
         p["posts"] = [post for post in posts if post.get("project") == p["slug"]]
+    eco = load_ecosystem(by_slug)
+    if not eco:   # while the Ecosystem page is hidden, so are the cards that link to it
+        for page in projects + posts:
+            page["html"] = re.sub(r'(<p>)?<a class="callout" href="/ecosystem/".*?</a>(</p>)?', "", page["html"], flags=re.S)
     about = None
     about_path = ROOT / "content/about.md"
     if about_path.exists():
@@ -177,7 +211,7 @@ def main():
     env.filters["md"] = lambda text: Markup(markdown.markdown(str(text or "")))
     # Cache-buster: the stylesheet URL changes whenever its contents do, so browsers never pair new pages with old CSS.
     css_version = hashlib.sha1((ROOT / "static/css/site.css").read_bytes()).hexdigest()[:8]
-    ctx = dict(site=site, base=base, projects=projects, posts=posts, css_version=css_version)
+    ctx = dict(site=site, base=base, projects=projects, posts=posts, css_version=css_version, eco=eco)
 
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -193,10 +227,12 @@ def main():
         write(f"projects/{p['slug']}", "project.html", project=p)
     for p in posts:
         write(f"writing/{p['slug']}", "post.html", post=p)
+    if eco:
+        write("ecosystem", "ecosystem.html")
     if about:
         write("about", "about.html", about=about)
     (OUT / ".nojekyll").touch()
-    print(f"Built {len(projects)} projects, {len(posts)} posts{', about' if about else ''} -> {OUT} (base '{base}')")
+    print(f"Built {len(projects)} projects, {len(posts)} posts{', about' if about else ''}{', ecosystem' if eco else ''} -> {OUT} (base '{base}')")
 
 
 if __name__ == "__main__":

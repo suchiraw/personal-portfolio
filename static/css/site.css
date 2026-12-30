@@ -49,7 +49,7 @@ img { max-width: 100%; }
 .kicker { margin: 0 0 22px; font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
 .label { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.02em; }
 .label--accent { color: var(--accent); font-size: 13px; margin-bottom: 16px; }
-.gradient-text { background: linear-gradient(180deg, #FFFFFF 10%, #8FF0B3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradient-text { background: linear-gradient(180deg, #FFFFFF 10%, #8FF0B3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.14em; margin-bottom: -0.14em !important; }   /* room for the tail of a y or g */
 .lede p { margin: 0 0 14px; }
 .lede p:last-child { margin-bottom: 0; }
 .lede em { color: var(--muted); }
@@ -309,3 +309,30 @@ figure.illustration figcaption { margin-top: 12px; font-size: 13px; color: var(-
 .callout span:last-child { font-size: 15px; color: var(--muted); }
 .prose a.callout { color: var(--text); }
 .prose--post .cards { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.callout--home { margin: 0 0 24px; }
+.badge--link:hover { border-color: var(--rim); color: var(--accent-soft); }
+
+/* ---------- ecosystem: a stack of layers, read top to bottom ---------- */
+.eco { display: flex; flex-direction: column; gap: 36px; margin-bottom: 96px; }
+.eco-layer { position: relative; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 32px; padding: 32px; border-radius: 28px; border: 1px solid var(--line); background: var(--surface-2); }
+.eco-layer--top { border-color: var(--rim); background: radial-gradient(ellipse at 0% 0%, rgba(62,224,122,0.16), var(--surface) 65%); }
+.eco-layer--next { background: none; border-style: dashed; border-color: var(--border); }
+/* each layer rests on the one below it */
+.eco-layer:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: -37px; width: 2px; height: 36px; background: var(--rim); }
+.eco-layer:nth-last-child(2)::after { display: none; }   /* what is coming does not hold anything up yet */
+.eco-layer h2 { font-size: 24px; line-height: 1.2; }
+.eco-layer header p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.eco-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+@media (min-width: 861px) { .eco-items--even { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eco-item { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; border: 1px solid var(--border); background: rgba(6, 11, 8, 0.55); }
+.eco-layer--next .eco-item { border-style: dashed; }
+a.eco-item { transition: border-color .2s, box-shadow .2s; }
+a.eco-item:hover { color: var(--text); border-color: var(--accent); box-shadow: 0 0 24px rgba(62,224,122,0.12); }
+a.eco-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eco-item h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+.eco-item p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.eco-item .eco-by { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 16px; font: 12px/1.4 var(--mono); color: var(--faint); }
+@media (max-width: 860px) { .eco-layer { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 24px; } .eco-items { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } }
+.prose--eco td:first-child { width: 90px; padding-right: 16px; white-space: nowrap; }
+.prose--eco td:nth-child(2) { color: var(--text); font-weight: 600; white-space: nowrap; }
+.prose--eco .screen { margin-bottom: 28px; }

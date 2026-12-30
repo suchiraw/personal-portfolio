@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ eco.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ eco.summary | md | striptags }}{% endblock %}
+{% block decor %}
+  <img class="leaf leaf--project" src="{{ base }}/img/leaf-b.svg" alt="" aria-hidden="true">
+{% endblock %}
+{% block content %}
+    <header class="project-hero">
+      <p class="kicker">{{ eco.kicker }}{% if eco.updated_label %} | Updated {{ eco.updated_label }}{% endif %}</p>
+      <h1 class="gradient-text">{{ eco.title }}</h1>
+      <div class="lede">{{ eco.intro | md }}</div>
+    </header>
+
+    <div class="eco">
+      {% for layer in eco.layers %}
+      <section class="eco-layer{% if loop.first %} eco-layer--top{% endif %}{% if loop.last %} eco-layer--next{% endif %}">
+        <header><h2>{{ layer.title }}</h2>{% if layer.note %}<p>{{ layer.note }}</p>{% endif %}</header>
+        <div class="eco-items{% if layer['items']|length is divisibleby 2 %} eco-items--even{% endif %}">
+          {% for i in layer['items'] %}
+          {% if i.href %}<a class="eco-item" href="{{ i.href if i.href.startswith('http') else base ~ i.href }}">{% else %}<div class="eco-item">{% endif %}
+            <h3>{{ i.need }}</h3>
+            <p>{{ i.text }}</p>
+            <p class="eco-by"><span>{{ i.name }}</span>{% if i.status %}<span class="pill pill--{{ i.status_class }}">{{ i.status }}</span>{% endif %}</p>
+          {% if i.href %}</a>{% else %}</div>{% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+
+    <div class="project-body">
+      <aside class="toc">
+        <p class="label">On this page</p>
+        {% for id, name in eco.toc %}
+        <a href="#{{ id }}">{{ "%02d"|format(loop.index) }} {{ name }}</a>
+        {% endfor %}
+      </aside>
+      <article class="prose prose--eco">
+        {{ eco.html | replace('src="img/', 'src="' ~ base ~ '/img/') | replace('href="/', 'href="' ~ base ~ '/') | safe }}
+      </article>
+    </div>
+
+    <footer class="pager"><a href="{{ base }}/#projects">← All projects</a><span class="label">© {{ site.year }} {{ site.name }}</span></footer>
+{% endblock %}

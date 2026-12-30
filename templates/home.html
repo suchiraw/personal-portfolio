@@ -6,6 +6,7 @@
 {% block navlinks %}
       <div class="nav-links">
         <a href="#projects">Projects</a>
+        {% if eco %}<a href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
         <a href="#skills">Skills</a>
         {% if posts %}<a href="#writing">Writing</a>{% endif %}
         <a href="{{ base }}/about/">About</a>
@@ -31,6 +32,9 @@
         <h2>Projects</h2>
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
+      {% if eco %}
+      <a class="callout callout--home" href="{{ base }}/ecosystem/"><span class="label">{{ eco.kicker }}</span><strong>{{ eco.title }}</strong><span>{{ eco.summary }}</span></a>
+      {% endif %}
       <div class="project-grid">
         {% set rest = [] %}
         {% for p in projects %}
