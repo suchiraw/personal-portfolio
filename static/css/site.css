@@ -65,7 +65,8 @@ h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.02em; margin: 0; }
 .nav-links { display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; }
 .nav-links a, .nav-back { color: var(--muted); font-size: 15px; }
 .nav-links a { color: var(--text); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }   /* readable over the leaf */
-.nav-links .nav-eco { color: var(--accent); }
+.nav-links a[aria-current] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }   /* the page you are on */
+@media (max-width: 600px) { .nav-links { gap: 10px 22px; } }
 .nav-links a:hover { color: var(--accent-soft); }
 
 /* ---------- buttons, pills ---------- */

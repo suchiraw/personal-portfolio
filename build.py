@@ -224,13 +224,13 @@ def main():
 
     write("", "home.html")
     for p in projects:
-        write(f"projects/{p['slug']}", "project.html", project=p)
+        write(f"projects/{p['slug']}", "project.html", project=p, section="projects")
     for p in posts:
-        write(f"writing/{p['slug']}", "post.html", post=p)
+        write(f"writing/{p['slug']}", "post.html", post=p, section="writing")
     if eco:
-        write("ecosystem", "ecosystem.html")
+        write("ecosystem", "ecosystem.html", section="ecosystem")
     if about:
-        write("about", "about.html", about=about)
+        write("about", "about.html", about=about, section="about")
     (OUT / ".nojekyll").touch()
     print(f"Built {len(projects)} projects, {len(posts)} posts{', about' if about else ''}{', ecosystem' if eco else ''} -> {OUT} (base '{base}')")
 
