@@ -24,8 +24,8 @@
       <a class="wordmark" href="{{ base }}/">{{ site.handle }}<span>.</span></a>
       {% block navlinks %}
       <div class="nav-links">
+        {% if eco %}<a class="nav-eco" href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
         <a href="{{ base }}/#projects">Projects</a>
-        {% if eco %}<a href="{{ base }}/ecosystem/">Ecosystem</a>{% endif %}
         <a href="{{ base }}/about/">About</a>
         <a href="{{ base }}/about/#contact">Contact</a>
       </div>

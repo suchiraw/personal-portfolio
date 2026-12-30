@@ -79,7 +79,8 @@ content:
       - { name: draft, label: Draft (hide from site), type: boolean }
       - { name: updated, label: Last updated, type: date, description: "Shown at the top of the page" }
       - { name: kicker, label: Small text above the title, type: string }
-      - { name: summary, label: Summary (home page card), type: text }
+      - { name: banner, label: Home page banner image, type: image }
+      - { name: summary, label: Summary (home page banner), type: text }
       - { name: intro, label: Intro (top of the page), type: text }
       - name: layers
         label: Map layers

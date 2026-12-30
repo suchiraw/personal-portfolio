@@ -1,7 +1,7 @@
 ---
 title: Homelab
 order: 1
-featured: true
+featured: false
 draft: false
 date: 2026-12-01
 kicker: Infrastructure
