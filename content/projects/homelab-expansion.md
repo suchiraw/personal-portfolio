@@ -6,23 +6,23 @@ draft: true
 date: 2026-12-30
 kicker: Infrastructure
 status: In progress
-status_note: In progress | part of the Homelab
-notes:
-  - Restore test left to do
+status_note: Live
 summary: >-
   A second server, backups that live outside the box they protect, one screen to
   run it all and a rebuilt homepage. Most of the lessons came from things that
   looked perfectly fine.
 intro: >-
   A month in, one old gaming PC was running my whole homelab. Over the holidays
-  I added a second server, had the two back each other up, put both on one
-  screen and rebuilt the homepage. Along the way I learned that quiet isn't the
-  same as healthy.
+  my wife gave me a second old box she had lying around. Lemons to lemonade, I
+  added a second server, had the two back each other up, put both on one screen
+  and rebuilt the homepage. Along the way I learned that quiet isn't the same as
+  healthy.
 tags:
   - Proxmox
   - Backup Server
   - Datacenter Manager
   - Homepage
+thumbnail: img/Gemini_Generated_Image_cb1f22d9f0c8826f.jpeg
 facts:
   - label: Project Type
     value: Infrastructure expansion
@@ -49,13 +49,11 @@ leaf_flip: true
 ---
 ## The problem
 
-A month into [my homelab](/projects/homelab/), one old gaming PC was doing everything: media, notes, a database, local AI & most of the monitoring that watched over it. It worked well enough that I started leaning on it, which is usually when I start wondering what happens when it breaks.
+A month into [my homelab](/projects/homelab/), one old gaming PC was doing everything: media, notes, a database, local AI & most of the monitoring that watched over it. It worked well enough that I started leaning on it, which is great. One day when we were cleaning out our storage space, my wife found an older PC she hasn't used in a year and decided to donate it to the cause.
 
-The backups had the same weak spot. I had snapshots and a weekly copy of my main container, which is great for undoing a dumb mistake. Not so great if the server dies, because all of it lived inside that same server.
+*"Normally, I would start with a problem statement and work into the best solution design + build. However, sometimes in life you're given the resources first before you know what problems you're really solving. I chose a simple path here -- **when you're handed lemons, its best to make some lemonade with them**"*
 
-*"**How might I** grow from one server to two without doubling the work, and make sure that losing either one is an inconvenience instead of a disaster?"*
-
-My rule for this project is to use what's already in the house, and nothing gets replaced until it breaks. So the second server had to come from parts I owned.
+Quickly, I realized the flaws in my original server's design: Backups of my containers sit in the same machine, but on a different drive. Totally fine for rolling back a claude-made-and-i-approved whoopsie, but not great if a power surge takes out the entire box. A value-add way to use the second box should include expanding my playground, while also making it more resilient to failures.
 
 ## What we built
 
@@ -65,13 +63,13 @@ My rule for this project is to use what's already in the house, and nothing gets
 PVE2 is another spare PC. The first server, PVE1, keeps the heavy stuff: media, local AI, notes and data. PVE2 gets the custom apps I want to build and eventually Home Assistant, so the house never depends on the machine I like to experiment on.
 
 ### Backups that moved out
-Every night, each server sends its backups to the other. Neither one can delete its own history over there, so a bad day on one machine can't quietly take its backups along with it.
+Every night, each server sends its backups to the other. Neither one can delete its own history over there, so a hiccup on one machine can't quietly take its backups along with it.
 
 ### One screen for both
-Proxmox Datacenter Manager shows both servers on one page. It runs in one small container, and I can get to it from my phone.
+Proxmox Datacenter Manager shows both servers on one page. It runs in one small container, and I can get to it from my phone via Tailscale.
 
 ### A homepage with two jobs
-One page is a grid of app icons, like the home screen on a phone. The other shows both servers drive by drive, with what's eating the space on each one and the live graphs underneath.
+My day one homepage had started to bloat over time with me bolting on monitoring and links to every new thing I stood up. I decided now was a good time to redesign the experience from the ground up as a **one-stop-shop** for my homelab. I went with a simple design: one page for apps & tiles that link out within, and another to monitor just the datapoints i care about from both servers (storage, system utilization & drive health).
 
 </div>
 
@@ -91,13 +89,13 @@ We added a workaround and it froze again. What made this one tricky is *how* it 
 
 An alert did go out saying its web page was down. Claude told me I could ignore that one. The alert was right, Claude was wrong and I now have a favorite example of why there's a human in this loop.
 
-The culprit turned out to be a known quirk of first-generation Ryzen chips, which can fall into a deep sleep when they're idle and not come back. A BIOS update and two settings fixed it. Then came the most boring test I've ever run: leave it completely alone for 23 hours and see if it's still alive. It was.
+The culprit turned out to be a known quirk of first-generation Ryzen chips, which can fall into a deep sleep when they're idle and not come back. A BIOS update and two settings fixed it. Then came the most boring test I've ever run: leave it completely alone for 24 hours and see if it's still alive. It was.
 
 ## The thermostat with a side hustle
 
 While chasing that freeze, I found something odd in my router: PVE2's address was assigned to a completely different device.
 
-It was my thermostat's gateway. Claude had picked an address for PVE2 without checking whether anything was already using it, and something was. So when the little Raspberry Pi that [watches my servers](/projects/monitoring/) asked "are you there?", the thermostat most likely said yes.
+It was my thermostat's gateway. Claude had picked an address for PVE2 without checking whether anything was already using it (I approved and didn't check either), and something was. So when the little Raspberry Pi that [watches my servers](/projects/monitoring/) asked "are you there?", the thermostat most likely said yes.
 
 One new address for the gateway later, everybody is who they say they are.
 
