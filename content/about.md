@@ -15,12 +15,12 @@ facts:
     value: Side projects, amateur paleontology, permaculture, 3D printing
 contact_intro: >+
   The best way to reach me is via email or a LinkedIn message. I'm always happy
-  to make new connections & to talk AI/ML product, data, home labs or building
+  to make new connections & to talk AI/ML product, data, homelabs or building
   with AI.
 
 ...
 ---
-For as long as I can remember, I have been obsessed with trying to answer just one question that I love to apply in just about any context: ***"How does it actually work?".*** I find that once I understand the answer to how something works, designing and building on top of that knowledge becomes even more interesting -- I can visualizing the system, the end to end, the big picture & know how the feature I'm currently working on fits into the puzzle. The fun then comes from working towards delivering systemic outcomes, rather than a feature-in-a-box.
+For as long as I can remember, I have been obsessed with trying to answer just one question that I love to apply in just about any context: ***"How does it actually work?".*** I find that once I understand the answer to how something works, designing and building on top of that knowledge becomes even more interesting -- I can visualize the system, the end to end, the big picture & know how the feature I'm currently working on fits into the puzzle. The fun then comes from working towards delivering systemic outcomes, rather than a feature-in-a-box.
 
 Figuring out how to build enterprise-grade recommender systems from scratch at work, trying to turn an acre of sterile suburban lawn into a food forest, or pontificating on how exactly the fossilized 60-million-year-old shark tooth that sits on my desk is still sharp enough to open letters with are some of my brain's happy places.
 

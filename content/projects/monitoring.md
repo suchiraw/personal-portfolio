@@ -21,7 +21,7 @@ intro: >-
 tags:
   - Uptime Kuma
   - Raspberry Pi
-  - Discord Webhook
+  - Discord Webhooks
 thumbnail: img/monitoring.png
 facts:
   - label: Project Type
@@ -29,7 +29,7 @@ facts:
   - label: Hardware
     value: Homelab server + Raspberry Pi Zero W
   - label: Stack
-    value: Uptime Kuma | Bash + cron | Discord webhooks
+    value: Uptime Kuma | Bash + Cron | Discord Webhooks
   - label: Timeline
     value: 1 Day
 gallery:
@@ -38,8 +38,8 @@ gallery:
 skills:
   - Uptime Kuma
   - Bash
-  - cron
-  - Discord webhooks
+  - Cron
+  - Discord Webhooks
   - Raspberry Pi OS
   - Docker Compose
   - Failure-mode thinking
@@ -61,7 +61,7 @@ The obvious answer, a monitoring app on the server, has a blind spot: if the ser
 Uptime Kuma runs as one more Docker stack and checks every service each minute: Jellyfin, the media apps, subtitles, local AI and Proxmox itself.
 
 ### A watchdog on separate hardware
-A ~40-line Bash script on a Raspberry Pi Zero W runs every two minutes and checks the three things the server can't report about itself: the host, the Docker container, and Uptime Kuma.
+A ~40-line Bash script on a Raspberry Pi Zero W runs every two minutes and checks the three things the server can't report about itself: the host, the Docker container and Uptime Kuma.
 
 ### Alerts where I already look
 Both post to a private Discord channel through webhooks: 🚨 when something goes down, ✅ when it recovers. No extra app on my phone.
@@ -73,9 +73,9 @@ Stopping the whole Docker container on purpose produced the expected alerts with
 
 ## How it works
 
-Ideally, the Pi was supposed to run Uptime Kuma, until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, the job got split. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
+Originally, the Pi was supposed to run Uptime Kuma, until it turned out to be a Zero W: 512 MB of RAM and an older ARM chip that the Docker image doesn't support. Rather than buy hardware, I split the job. The heavy, pretty dashboard runs on the server where resources are plentiful; the Pi does the one thing only an outside observer can do.
 
-The watchdog keeps a tiny bit of state per check: a failure counter and a "down" marker. It only alerts after two misses in a row, sends one message per outage instead of one every two minutes, and sends a single "back" message on recovery. The Discord webhook lives in a root-only file on the Pi, never in the repo.
+The watchdog keeps a tiny bit of state per check: a failure counter and a "down" marker. It only alerts after two misses in a row, sends one message per outage instead of one every two minutes and sends a single "back" message on recovery. The Discord webhook lives in a root-only file on the Pi, never in the repo.
 
 ## Lessons learned
 

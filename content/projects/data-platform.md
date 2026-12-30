@@ -32,15 +32,15 @@ facts:
   - label: Stack
     value: Postgres | Atlas | Streamlit | MCP + Ollama
   - label: Timeline
-    value: 3 days
+    value: 3 Days
 gallery:
-  - caption: Money bot in action
+  - caption: Finances Bot in action
     image: img/Gemini_Generated_Image_3raohc3raohc3rao.jpeg
     style: wide
 skills:
-  - PostgreSQL
+  - Postgres
   - Schema as code (Atlas)
-  - Python (pandas, psycopg)
+  - Python (Pandas, Psycopg)
   - Streamlit
   - Data masking
   - Deduplication design
@@ -52,9 +52,9 @@ leaf_flip: false
 ---
 ## The problem
 
-I like to analyze my spending habits every once in a while. Check-in on lifestyle creep, those big purchases and the monthly cash-in, cash-out type stuff. Historically, this exercise has involved a lot of downloading .csv files from bank portals and some tinkering in excel to get my answers -- most often accomplished by repeating the same tasks every few months.
+I like to analyze my spending habits every once in a while. Check in on lifestyle creep, those big purchases and the monthly cash-in, cash-out type stuff. Historically, this exercise has involved a lot of downloading .csv files from bank portals and some tinkering in Excel to get my answers -- most often accomplished by repeating the same tasks every few months.
 
-*"The same manual process I have been running for half a decade? **How might I** find ways to streamlight, automate and analyze using modern day techniques that get me to better, deeper answers, much faster than before? "*
+*"The same manual process I have been running for half a decade? **How might I** find ways to streamline, automate and analyze using modern-day techniques that get me to better, deeper answers, much faster than before? "*
 
 ## What we built
 
@@ -73,7 +73,7 @@ Card numbers, account numbers and email addresses in text columns are redacted t
 Each table declares what counts as a duplicate, right in its SQL as composite keys. Overlapping exports get skipped automatically, and the uploader says how many rows it skipped before you load.
 
 ### Ask it questions, locally
-A small read-only MCP server lets a local model on the GTX 1070 look up tables, columns and real category values, then run queries. It shows the SQL it ran under every answer for me to quickly double check its methodology.
+A small read-only MCP server lets a local model on the GTX 1070 look up tables, columns and real category values, then run queries. It shows the SQL it ran under every answer for me to quickly double-check its methodology.
 
 </div>
 
@@ -83,7 +83,7 @@ Postgres runs as one more Docker stack, with a read-only user for anything that 
 
 The tricky part was duplicates without IDs. The uploader builds a key from the columns that identify a row: dates written one way, amounts to the cent, descriptions with case and spacing ignored. Then it adds an occurrence number, so two identical coffees on the same day both load, while the same two coffees in next month's overlapping export get skipped. Tables that do have an ID (invoice numbers, order numbers) can just use it as-is.
 
-The AI side is deliberately boring about safety. Any web connectivity is turned off by default. Then, the model connects as a user that can only read, every query runs in a read-only transaction with a time limit and a row cap and a token keeps other devices on the network out. A wrong query can run, but it can't change a thing.
+The AI side is deliberately boring about safety. Any web connectivity is turned off by default. Then, the model connects as a user that can only read, every query runs in a read-only transaction with a time limit and a row cap, and a token keeps other devices on the network out. A wrong query can run, but it can't change a thing.
 
 ## Lessons learned
 
@@ -91,4 +91,4 @@ The AI side is deliberately boring about safety. Any web connectivity is turned 
 2. **Cut the tools that don't earn their place.** I set up a BI dashboard tool and ripped it out a day later. For someone who writes SQL, a good desktop client was faster than a web UI that couldn't keep up with new tables, especially with local AI to fill in the gaps.
 3. **Keep the schema plain.** Every abstraction I added on top of SQL had to be explained. A `CREATE TABLE` file explains itself.
 4. **Put safety in the database, not the prompt.** Telling a model "only read" is a suggestion & unreliable. A read-only user in a read-only transaction is a guarantee.
-5. **Measure before blaming the hardware.** The local model felt painfully slow until one timing run showed it "thinking" through ~4,800 tokens to write a 50 word answer. Turning thinking off took answers from minutes to seconds on the same GPU.
+5. **Measure before blaming the hardware.** The local model felt painfully slow until one timing run showed it "thinking" through ~4,800 tokens to write a 50-word answer. Turning thinking off took answers from minutes to seconds on the same GPU.

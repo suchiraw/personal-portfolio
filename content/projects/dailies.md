@@ -83,7 +83,7 @@ The core of the app: Done, Snooze or Ignore right from the notification. Repeat 
 ### One-time reminders
 Calls, errands and appointments, kept out of habit stats. It also breaks the lazy habit of throwing everything onto my work calendar.
 ### Custom trackers
-Log weight, water or anything else, with units and a daily latest, average or total. Linked to reminders which ask to log an entry on a recurring basis. Exports to Excel.
+Log weight, water or anything else, with units and a daily latest, average or total. Linked to reminders that ask to log an entry on a recurring basis. Exports to Excel.
 ### Insights
 Completion rates, streaks, a 15-week heatmap, weekday results and plain-language observations. Turns the daily tasks into an evergreen mini-game where I can challenge myself to do better by my numbers every day/week/month.
 

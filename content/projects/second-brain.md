@@ -31,6 +31,8 @@ facts:
     value: Obsidian | Syncthing | Gemini CLI | Git
   - label: Runs on
     value: Homelab
+  - label: Timeline
+    value: 2 Days
 gallery:
   - caption: Knowledge Graph Visualized
     image: img/knowledge-graph-poster.jpg
@@ -50,9 +52,9 @@ leaf_flip: true
 ---
 ## The problem
 
-I save things constantly. Articles I mean to come back to, notes on ideas, docs for the homelab, life admin. They land in different folders, or a mess of a google drive and never talk to each other, so the useful part (how this connects to that, what I already decided, what's still open) lives only in my head. And every time I asked an AI to help me think something through, I started by re-explaining my life from scratch.
+I save things constantly. Articles I mean to come back to, notes on ideas, docs for the homelab, life admin. They land in different folders, or a mess of a Google Drive, and never talk to each other, so the useful part (how this connects to that, what I already decided, what's still open) lives only in my head. And every time I asked an AI to help me think something through, I started by re-explaining my life from scratch.
 
-*"**How might I** turn everything I save into something that organizes itself, so the answer to 'what was my take about that?' is already written down, organized and available to my AI agents? Oh, I'm also not interested in writing everything down myself -- so my agents will need to do some heavy lifting there too"*
+*"**How might I** turn everything I save into something that organizes itself, so the answer to 'what was my take on that?' is already written down, organized and available to my AI agents? Oh, I'm also not interested in writing everything down myself -- so my agents will need to do some heavy lifting there too."*
 
 ## Credit where it's due
 
@@ -78,7 +80,7 @@ The agent's rules say never to edit a source, and the setup makes sure of it: th
 ### Supervised by design
 `kb ingest` shows me the takeaways and every page the agent plans to create or update, then waits for my OK. Each session is one Git commit, so a bad run is one `kb undo` away.
 
-### On every device, no cloud
+### On every device, no cloud sync
 Syncthing keeps the vault identical on the server, my phone and my desktop, device to device over Tailscale. The Obsidian Web Clipper saves articles straight into the sources folder.
 
 </div>
@@ -91,7 +93,7 @@ The rules live in an `AGENTS.md` file at the top of the vault: page types, namin
 
 I'd love this to be fully local, but keeping a dozen linked pages consistent for every source is beyond the small models an 8 GB GPU can run today. The local model still gets a job: reading the finished wiki is much easier than maintaining it.
 
-One of my future goals with beefing up the basement compute stack will be to take the Gemini API out of the loop entirely, its place taken by a more powerful local model 
+One of my future goals with beefing up the basement compute stack will be to take the Gemini API out of the loop entirely, its place taken by a more powerful local model.
 
 ## What's next
 
@@ -102,7 +104,7 @@ One of my future goals with beefing up the basement compute stack will be to tak
 
 ## Lessons learned
 
-1. **Test the idea before committing big dollars.** I don't love the idea of using a cloud API based agent as my wiki's librarian, but I knew the local AI hardware that I have in place today isn't able to do the job. I opted to test the concept using a cheaper path over a buy-to-build strategy. Now, if the wiki works and provides me value over time, I can easier justify the upgrade to more powerful local AI hardware.
+1. **Test the idea before committing big dollars.** I don't love the idea of using a cloud-based agent as my wiki's librarian, but I knew the local AI hardware that I have in place today isn't able to do the job. I opted to test the concept using a cheaper path over a buy-to-build strategy. Now, if the wiki works and provides me value over time, I can more easily justify the upgrade to more powerful local AI hardware.
 2. **Put the rules in the setup, not just the prompt.** "Never edit a source" is an instruction. A read-only mount is a guarantee. Same lesson as my data platform, different tool.
 3. **Supervise before you automate.** Reviewing the agent's plan on the first ingests is where the conventions got tuned. Automation comes after it earns trust.
 4. **Make undo cheap, then let it work.** One commit per session meant I could let the agent write freely across many pages and still back out a bad run in one command.
