@@ -5,8 +5,8 @@ featured: false
 draft: false
 date: 2026-12-19
 kicker: Knowledge Base
-status: In progress
-status_note: In progress | part of the Homelab
+status: Live
+status_note: Live
 summary: >-
   A personal wiki that maintains itself. I drop in notes, articles and
   documents, and an AI agent on the homelab files each one into linked Obsidian
