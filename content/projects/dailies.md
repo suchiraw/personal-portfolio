@@ -1,11 +1,12 @@
 ---
 title: Dailies
-order: 2
+order: 1
 featured: false
 draft: false
 date: 2026-11-27
 kicker: Android app
 status: Live
+status_note: Live
 summary: >-
   My one-stop shop for habit tracking, checklists & a personal leaderboard that
   gamifies healthy self-improvement in a fun way.
