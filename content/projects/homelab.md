@@ -5,8 +5,8 @@ featured: true
 draft: false
 date: 2026-12-01
 kicker: Infrastructure
-status: In progress
-status_note: In progress | 3 of 7 milestones done, 2 underway
+status: Live
+status_note: "Live "
 notes:
   - Config repo is private
 summary: >-
@@ -20,8 +20,8 @@ intro: >-
 tags:
   - Proxmox
   - Docker
-  - Ollama
-  - Postgres
+  - LXC
+  - ZFS
 facts:
   - label: Project Type
     value: Multi-Layer Infrastructure
@@ -30,7 +30,7 @@ facts:
   - label: Platform
     value: Proxmox VE | Docker | ZFS
   - label: Timeline
-    value: Nov 2026 -- ongoing
+    value: Ongoing
 gallery:
   - caption: Architecture
     image: img/homelab-architecture.png
@@ -110,19 +110,6 @@ I built most of this with an AI coding agent, kept on a short leash: the repo is
 
 <a class="callout" href="/writing/vibe-coding-on-a-leash/"><span class="label">Writing</span><strong>Vibe coding, on a leash</strong><span>How the harness around the agent became the real engineering work →</span></a>
 
-## Roadmap
-
-Seven milestones, each with a concrete "done when" test.
-
-| # | Milestone | Status |
-|---|---|---|
-| 01 | Foundation: Proxmox, ZFS, Tailscale, GitOps, snapshots and backups | Done |
-| 02 | Media + monitoring: Jellyfin library, GPU transcoding, subtitles, uptime alerts | Done |
-| 05 | Local AI: Ollama, Open WebUI, private web search | Done |
-| 04 | Data platform: Postgres, tables as code, masked uploads, local AI over the data | In progress |
-| 03 | Second brain: an AI-maintained Obsidian wiki, later fed by voice notes from the car | In progress |
-| 06 | Custom apps: a reusable template, first app by mid-January | Next |
-| 07 | Home Assistant: local smart-home control that works offline, once the smart switches are in | Planned |
 
 ## Lessons learned
 
