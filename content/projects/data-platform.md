@@ -61,7 +61,7 @@ I like to analyze my spending habits every once in a while. Check in on lifestyl
 <div class="cards" markdown="1">
 
 ### Tables as code
-Every table is a plain `CREATE TABLE` file in the repo. A schema tool compares the files to the live database and applies the difference on merge. Deleting a line can't delete data: drops are blocked unless I explicitly allow them, or execute them myself in DBeaver.
+Every table is a plain `CREATE TABLE` file in the repo. A schema tool compares the files to the live database and applies the difference on merge. Deleting a line can't delete data: drops are blocked unless I explicitly allow them or run them myself in DBeaver.
 
 ### A spreadsheet uploader
 Drop in an Excel or CSV file and pick a table: it matches the headers, checks every value against the column types and lists problem cells by spreadsheet row. Each file loads in one go or not at all.
