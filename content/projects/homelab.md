@@ -1,6 +1,6 @@
 ---
 title: Homelab
-order: 1
+order: 2
 featured: false
 draft: false
 date: 2026-12-01
