@@ -14,15 +14,14 @@
       </div>
 {% endblock %}
 {% block content %}
-    <section class="hero">
+    <section class="hero{% if eco %} hero--banner{% endif %}">
       <p class="kicker">{{ site.kicker }}</p>
       <h1 class="gradient-text">{{ site.name }}</h1>
       <div class="lede">{{ site.intro | md }}</div>
       <div class="actions">
-        {% if eco %}<a class="btn btn--primary" href="{{ base }}/ecosystem/">{{ eco.title }}</a>{% endif %}
         {% for link in site.links %}
           {% if link.url %}
-          <a class="btn{% if loop.first and not eco %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
+          <a class="btn{% if loop.first %} btn--primary{% endif %}" href="{{ link.url }}">{{ link.label }}</a>
           {% endif %}
         {% endfor %}
       </div>
