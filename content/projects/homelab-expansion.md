@@ -112,6 +112,7 @@ Finally, I found a new problem to tackle: the drive i chose to hold all of my do
 ## What's next
 
 - **Put PVE2 to work:** the first custom app lands there, then Home Assistant once the smart switches are in.
+- **Some hardware optimization:** the second box may not be exactly as powerful as I remember, but hopefully a cheap fix with some smart buys on the secondhand market.
 
 ## Lessons learned
 
