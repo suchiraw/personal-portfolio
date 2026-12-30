@@ -32,6 +32,10 @@ facts:
     value: Proxmox VE | Backup Server | Datacenter Manager | Homepage
   - label: Timeline
     value: 1 Week
+gallery:
+  - caption: The new launcher
+    image: img/Gemini_Generated_Image_cb1f22d9f0c8826f.jpeg
+    style: wide
 skills:
   - Proxmox VE
   - Proxmox Backup Server
