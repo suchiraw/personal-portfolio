@@ -1,6 +1,6 @@
 ---
 title: The Ecosystem
-draft: true
+draft: false
 updated: 2026-12-30
 kicker: Living reference
 summary: >-
@@ -16,7 +16,9 @@ layers:
     items:
       - need: Keep my habits honest
         project: dailies
-        text: Reminders, streaks and a nudge when I slip. Lives entirely on my phone.
+        text: >-
+          Reminders, streaks and a nudge when I slip. Lives entirely on my
+          phone.
       - need: Watch something tonight
         project: media-stack
         text: Our own movies and shows, on any screen in the house.
